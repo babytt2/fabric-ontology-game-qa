@@ -40,6 +40,10 @@
         <a href="#evidence"><span>10</span> 측정 조건과 자료</a>
       </nav>
       <div class="tools">
+        <a href="at-a-glance.html">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>
+          한눈에 보기 <small>1쪽</small>
+        </a>
         <a href="qa-graph-live-results.csv" download>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
           Fabric 실측 결과 <small>CSV</small>
@@ -65,6 +69,7 @@
       <h1 id="title">테스트는 모두 통과했습니다.<br>왜 <em>새 퀘스트 하나</em>만 보류할까요?</h1>
       <p class="lead">몬스터가 떨어뜨리는 원석의 드롭 확률을 4%에서 1.5%로 낮춘 빌드입니다. 같은 원석이 필요한 퀘스트가 새로 추가됐고, 관련 자동화 테스트 4건은 모두 통과했습니다.</p>
       <p>18시 출시 회의의 답은 <strong>새 퀘스트 테스트 한 건 보류</strong>입니다. 테스트는 통과했지만, 봇이 그 실행에서 원석을 직접 얻었다는 기록이 회의 시각까지 도착하지 않았습니다. 미리 지급한 아이템으로도 테스트는 통과할 수 있기 때문입니다. 같은 몬스터의 전투 테스트는 아이템 획득이 목적이 아니므로 기록을 기다리지 않습니다.</p>
+      <p><a class="ref" href="at-a-glance.html">이 시나리오를 한 페이지로 보기 · 한눈에 보기 <span aria-hidden="true">→</span></a></p>
       <div id="quest-preview" hidden>
         <label for="quest-step">같은 실행 기록에 적용한 기준 선택</label>
         <select id="quest-step" aria-describedby="quest-caption"></select>
@@ -462,6 +467,24 @@
       </dl>
       <p><strong>업무 정의를 주면 정답과 안전 지표가 크게 좋아졌습니다.</strong> 스키마만 준 AI는 차단해야 할 빌드를 2건 승인했고 필수 재검증 테스트를 5건 빠뜨렸습니다. 업무 정의를 준 두 경로에서는 모두 0건이었습니다. 다만 업무 정의와 문항·정답은 같은 합성 원장 설계에서 함께 만들었습니다. 정답을 계산하는 규칙이 정의에 그대로 들어 있으므로, 이 개선 폭은 정의가 정확한 최선의 조건에서 나온 값입니다. 고객이 작성한 정의로는 차이가 작을 수 있습니다.</p>
       <p><strong>정의를 전달하는 방식의 차이는 작았습니다.</strong> 94문항에서 두 경로가 함께 맞힌 문항은 59개, MCP만 맞힌 문항은 8개, 사전만 맞힌 문항은 5개, 둘 다 완전 정답이 아닌 문항은 22개였습니다. 같은 입력에서도 AI 응답은 달라질 수 있으므로 3건 차이를 Ontology의 정확도 효과로 볼 수 없습니다.</p>
+      <h3 id="question-traits">문항 성격별 결과</h3>
+      <p>94문항을 관계·대비·What-if·시점처럼 Ontology가 필요한 성격과, 정의 없이도 풀 수 있는 대조군으로 나눴습니다.</p>
+      <div class="scroll" role="region" aria-label="94문항의 성격별 완전 정답" tabindex="0">
+        <table class="ledger totals">
+          <thead><tr><th scope="col">문항 성격</th><th scope="col">문항</th><th scope="col">스키마만</th><th scope="col">공통 사전</th><th scope="col">Ontology MCP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">대비 · 같은 변경, 팀마다 다른 범위와 인정 기준</th><td>40</td><td>12</td><td>26</td><td>28</td></tr>
+            <tr><th scope="row">관계 · 여러 단계의 제작 재료와 상자 안 상자</th><td>7</td><td>4</td><td>6</td><td>6</td></tr>
+            <tr><th scope="row">What-if · 변경 하나를 원복한다고 가정</th><td>2</td><td>0</td><td>1</td><td>2</td></tr>
+            <tr><th scope="row">시점 · 당시 기준과 늦게 도착한 기록</th><td>10</td><td>2</td><td>7</td><td>7</td></tr>
+            <tr><th scope="row">출시 판정 · 여러 규칙 종합</th><td>16</td><td>1</td><td>6</td><td>8</td></tr>
+            <tr><th scope="row">대조군 · 단순 조회·집계, 없는 대상, 되묻기</th><td>19</td><td>15</td><td>18</td><td>16</td></tr>
+            <tr><th scope="row">합계</th><td>94</td><td>34</td><td>64</td><td>67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>업무 정의는 대비·시점·종합 판정에서 효과가 컸고, 대조군에서는 거의 필요 없었습니다.</strong> 한 단계 연결만 따지는 개발팀 ‘변경 범위’ 6문항은 정의를 주자 4개에서 2개로 오히려 줄었습니다. 가정형 What-if 질문은 2개뿐이므로, 변경의 영향은 <a href="#adoption-live">정책 변경 시험(AI 336회)</a>과 <a href="#eventhouse-flow">Fabric 판정 실험</a>에서 실제로 바꾸고 되돌려 확인했습니다. 관계 질문도 AI가 정의를 읽고 SQL 조인으로 따라간 결과이며, Ontology의 그래프 조회는 시험하지 않았습니다.</p>
+      <p class="note">문항 ID로 분류했습니다. 대비는 <code>TEST-S-*</code>, <code>TEST-C-06</code>, <code>TEST-P-08</code>과 <code>EXT-*-QA_RUN_PASS</code>·<code>EXT-*-RELEASE_ACCEPTED</code>, 관계는 <code>TEST-P-01</code>~<code>07</code>, What-if는 <code>*-REV</code>, 시점은 <code>TEST-H-*</code>와 <code>EXT-B-5.6-rc2-WAIVER</code>, 출시 판정은 나머지 <code>TEST-X-*</code>, 대조군은 <code>TEST-F-*</code>·<code>TEST-M-*</code>·<code>TEST-N-*</code>입니다. 문항·정답과 업무 정의를 같은 합성 원장 설계에서 만들었으므로, 정의에 정답 규칙이 그대로 들어 있는 유리한 조건입니다.</p>
       <h3 id="adoption-live">AI의 답만으로 출시를 승인하면 안 되는 이유</h3>
       <dl class="facts">
         <div><dt>답을 내지 못한 경우</dt><dd>정책 변경 시험 336회 중 76회는 최종 답 없이 끝났습니다. 대부분은 질문당 8번으로 정한 응답 횟수 안에서 계속 추가 조회를 요청한 경우였습니다. 출시를 막아야 하는 질문 32회에서 잘못 승인한 답은 없었지만, 경로마다 20회는 답 자체가 없었습니다.</dd></div>
@@ -621,7 +644,7 @@
             <tr><th scope="row">정의 반영 약 1초 · 약 5초<small>05절</small></th><td><a href="qa-graph-live-publishes.csv" download>qa-graph-live-publishes.csv</a></td><td><code>경로</code>가 ontology이고 <code>단계ID</code>가 A00이 아닌 4행의 <code>정의API반영초</code>입니다. MCP는 규칙 참조가 바뀐 ③·④ 단계(<code>단계ID</code> B2·B3)의 <code>MCP반영초</code>를 봅니다. 갱신을 시작한 시점부터의 시간은 <code>게시완료초</code>를 더해 구합니다.</td></tr>
             <tr><th scope="row">GraphDB 비교 28/28 · 동기화 14회<small>06절</small></th><td><a href="qa-graph-results.csv" download>qa-graph-results.csv</a> · <a href="qa-graph-changes.csv" download>qa-graph-changes.csv</a></td><td>결과표에서 <code>조건</code>이 정상인 112행을 <code>구성</code>별로 세면 28행씩이고 <code>전체일치</code>가 모두 1입니다. 정정·복원 표 14행의 <code>교체한연결</code> 합계는 24입니다.</td></tr>
             <tr><th scope="row">AI 초기 10문항 2 · 5 · 6건<small>07절</small></th><td><a href="qa-results.csv" download>qa-results.csv</a></td><td><code>경로</code>별 <code>완전 정답(1/0)</code> 열의 합계입니다.</td></tr>
-            <tr><th scope="row">AI 94문항 34 · 64 · 67건<small>07절</small></th><td><a href="qa-expanded-results.csv" download>qa-expanded-results.csv</a></td><td><code>A_exact</code>, <code>T_exact</code>, <code>B-MCP_exact</code> 열의 합계입니다. <code>qid</code>가 EXT-로 시작하는 15행이 추가 진단 문항이며, 이를 빼면 34 · 58 · 60건입니다.</td></tr>
+            <tr><th scope="row">AI 94문항 34 · 64 · 67건<small>07절</small></th><td><a href="qa-expanded-results.csv" download>qa-expanded-results.csv</a></td><td><code>A_exact</code>, <code>T_exact</code>, <code>B-MCP_exact</code> 열의 합계입니다. <code>qid</code>가 EXT-로 시작하는 15행이 추가 진단 문항이며, 이를 빼면 34 · 58 · 60건입니다. 성격별 분류는 07절 ‘문항 성격별 결과’의 문항 ID 규칙을 따릅니다.</td></tr>
             <tr><th scope="row">정책 변경 시험 104 · 103회<small>07절</small></th><td><a href="qa-policy-live-results.csv" download>qa-policy-live-results.csv</a></td><td><code>경로</code>별 <code>완전정답</code> 열의 합계입니다. 최종 답이 없는 76행은 <code>에이전트최종답</code>이 null이고, 이유는 <code>종료사유</code>에 있습니다.</td></tr>
           </tbody>
         </table>
