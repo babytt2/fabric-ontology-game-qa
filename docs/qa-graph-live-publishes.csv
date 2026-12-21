@@ -1,0 +1,11 @@
+﻿단계ID,단계,경로,원본열,정의지문,증거관계수,게시방식,게시완료초,정의API반영초,MCP반영초
+A00,BASE,ontology,item_id,cca6c5a53b286603,6,Ontology 생성,44.163,1.217,6.228
+A00,BASE,catalog,item_id,cca6c5a53b286603,6,OneLake 파일 덮어쓰기,6.246,0.476,해당 없음
+B1,B1,ontology,approved_item_id,c99a60d2ef8e361b,6,Ontology 정의 갱신,3.105,0.793,4.034
+B1,B1,catalog,approved_item_id,c99a60d2ef8e361b,6,OneLake 파일 덮어쓰기,5.18,0.493,해당 없음
+B2,X,ontology,approved_item_id,db0acc87b4afd8f3,3,Ontology 정의 갱신,3.227,1.081,4.646
+B2,X,catalog,approved_item_id,db0acc87b4afd8f3,3,OneLake 파일 덮어쓰기,3.441,0.486,해당 없음
+B3,B1R,ontology,approved_item_id,c99a60d2ef8e361b,6,Ontology 정의 갱신,3.444,1.1,5.272
+B3,B1R,catalog,approved_item_id,c99a60d2ef8e361b,6,OneLake 파일 덮어쓰기,4.553,0.879,해당 없음
+B4,B0R,ontology,item_id,cca6c5a53b286603,6,Ontology 정의 갱신,3.282,0.789,5.211
+B4,B0R,catalog,item_id,cca6c5a53b286603,6,OneLake 파일 덮어쓰기,4.933,1.262,해당 없음

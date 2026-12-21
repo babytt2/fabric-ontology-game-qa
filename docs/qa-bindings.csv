@@ -1,0 +1,29 @@
+﻿Lakehouse 테이블,적재 행 수,기본키,Ontology 엔터티,속성 수,동의어,비고
+silver.zone,10,zone_id,Zone,5,권역 · 출현 지역 · 사냥터 지역,바인딩 확인
+silver.monster,80,monster_id,Monster,5,몬스터 · 마물 · 전투 개체,바인딩 확인
+silver.monster_spawn,79,spawn_id,MonsterSpawn,5,몬스터 스폰 · 출현 배치,바인딩 확인
+silver.item,120,item_id,Item,7,아이템 · 재화·장비·재료,바인딩 확인
+silver.drop_entry,118,drop_id,DropEntry,6,드롭 규칙 · 드롭 항목 · 전리품 확률 행,바인딩 확인
+silver.recipe,16,recipe_id,Recipe,6,제작법 · 조합식 · 크래프팅 레시피,바인딩 확인
+silver.recipe_line,32,recipe_line_id,RecipeLine,4,제작 재료 항목 · 투입 재료 행,바인딩 확인
+silver.quest,25,quest_id,Quest,5,퀘스트 · 의뢰 · 임무,바인딩 확인
+silver.quest_requirement,26,qreq_id,QuestRequirement,4,퀘스트 요구 아이템 · 임무 완료 조건,바인딩 확인
+silver.loot_box,16,box_id,LootBox,6,확률형 상자 · 랜덤 박스 · 추첨 상자,바인딩 확인
+silver.design_box_rate,30,design_rate_id,DesignBoxRate,6,기획 확률표 · 설계 확률 판본,바인딩 확인
+silver.box_config_entry,45,box_entry_id,BoxConfigEntry,6,상자 구성 항목 · 서버 추첨 가중치 행,바인딩 확인
+silver.build,30,build_id,Build,10,빌드 · 패치 빌드 · 릴리스 후보,바인딩 확인
+silver.patch_change,29,change_id,PatchChange,14,패치 변경 · 변경 목록 · 체인지리스트,바인딩 확인
+silver.server_box_config,26,server_cfg_id,ServerBoxConfig,9,서버 적용 상자 설정 · 로드된 확률 설정,바인딩 확인
+silver.prob_publication,24,pub_id,ProbPublication,7,확률 공시 판본 · 게시 확률표,바인딩 확인
+silver.prob_publication_entry,62,pub_entry_id,ProbPublicationEntry,5,공시 확률 항목 · 표시 확률 행,바인딩 확인
+silver.test_case,48,tc_id,TestCase,10,테스트 케이스 · 검증 항목 · TC,바인딩 확인
+silver.bot_scenario,12,scenario_id,BotScenario,4,봇 시나리오 · 자동화 플레이 스크립트,바인딩 확인
+silver.scenario_step,34,step_id,ScenarioStep,5,봇 시나리오 단계 · 시나리오 경유지,바인딩 확인
+silver.test_run,1167,run_id,TestRun,10,테스트 실행 · 수행 기록,바인딩 확인
+silver.defect,12,defect_id,Defect,9,결함 · 버그 · 이슈,바인딩 확인
+silver.defect_history,21,defect_hist_id,DefectHistory,6,결함 상태 이력 · 버그 전이 기록,바인딩 확인
+silver.crash_report,18,crash_id,CrashReport,5,크래시 보고 · 비정상 종료 로그,바인딩 확인
+silver.release_waiver,3,waiver_id,ReleaseWaiver,8,출시 예외 승인 · 조건부 웨이버 · 게이트 예외 기록,바인딩 확인
+event.bot_path_event,781,event_id,BotPathEvent,8,봇 경로 이벤트 · 아이템 획득 경로 로그,바인딩 확인
+event.box_trial_log,125900,trial_id,BoxTrialLog,9,상자 추첨 로그 · 봇 개봉 시도 기록,바인딩 확인
+silver.policy_version,6,policy_ver_id,미연결,,,정책 판본 관리용 · 모델 스키마에 미포함

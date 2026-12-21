@@ -1,0 +1,120 @@
+# 물리 스키마 및 공식 지표 안내 (Arm A)
+- 모든 시각은 KST 'YYYY-MM-DD HH:MM:SS' 형식이며 반열린 구간 [valid_from, valid_until)을 따릅니다.
+- 기준 시각(cutoff) 질문에서는 기록·게시 시각이 cutoff 이하인 행만 사용합니다.
+
+## 테이블 및 기본키
+- `silver.zone` (PK `zone_id`): zone_id:string, zone_name:string, min_level:int64, max_level:int64, region_group:string
+- `silver.monster` (PK `monster_id`): monster_id:string, monster_name:string, level:int64, monster_rank:string, unreleased_flag:int64
+- `silver.monster_spawn` (PK `spawn_id`): spawn_id:string, monster_id:string, zone_id:string, valid_from_seq:int64, valid_until_seq:int64
+- `silver.item` (PK `item_id`): item_id:string, item_name:string, category:string, rarity:string, req_level:int64, sell_price:int64, unreleased_flag:int64
+- `silver.drop_entry` (PK `drop_id`): drop_id:string, monster_id:string, item_id:string, rate_bp:int64, valid_from_seq:int64, valid_until_seq:int64
+- `silver.recipe` (PK `recipe_id`): recipe_id:string, output_item_id:string, output_qty:int64, station_zone_id:string, valid_from_seq:int64, valid_until_seq:int64
+- `silver.recipe_line` (PK `recipe_line_id`): recipe_line_id:string, recipe_id:string, material_item_id:string, material_qty:int64
+- `silver.quest` (PK `quest_id`): quest_id:string, quest_name:string, zone_id:string, quest_type:string, unreleased_flag:int64
+- `silver.quest_requirement` (PK `qreq_id`): qreq_id:string, quest_id:string, item_id:string, req_qty:int64
+- `silver.loot_box` (PK `box_id`): box_id:string, box_name:string, box_tier:string, draw_mode:string, pity_limit:int64, unreleased_flag:int64
+- `silver.design_box_rate` (PK `design_rate_id`): design_rate_id:string, design_ver:string, box_id:string, item_id:string, expected_rate_bp:int64, approved_at:string
+- `silver.box_config_entry` (PK `box_entry_id`): box_entry_id:string, config_ver:string, box_id:string, reward_kind:string, reward_id:string, weight_bp:int64
+- `silver.build` (PK `build_id`): build_id:string, build_seq:int64, version_tag:string, branch_role:string, parent_build_id:string, expected_snapshot_ver:string, built_at:string, plan_cutoff:string, gate_cutoff:string, deployed_at:string
+- `silver.patch_change` (PK `change_id`): change_id:string, build_id:string, target_kind:string, target_id:string, field_name:string, old_value:string, new_value:string, authored_at:string, recorded_at:string, tgt_drop_id:string, tgt_item_id:string, tgt_monster_id:string, tgt_recipe_line_id:string, tgt_box_id:string
+- `silver.server_box_config` (PK `server_cfg_id`): server_cfg_id:string, build_id:string, region:string, box_id:string, design_ver:string, config_ver:string, effective_from:string, effective_until:string, recorded_at:string
+- `silver.prob_publication` (PK `pub_id`): pub_id:string, region:string, channel:string, box_id:string, valid_from:string, valid_until:string, published_at:string
+- `silver.prob_publication_entry` (PK `pub_entry_id`): pub_entry_id:string, pub_id:string, item_id:string, published_rate_bp:int64, internal_audit_note:string
+- `silver.test_case` (PK `tc_id`): tc_id:string, tc_name:string, target_kind:string, target_id:string, automated_flag:int64, status:string, tgt_item_id:string, tgt_monster_id:string, tgt_quest_id:string, tgt_box_id:string
+- `silver.bot_scenario` (PK `scenario_id`): scenario_id:string, scenario_name:string, status:string, est_minutes:int64
+- `silver.scenario_step` (PK `step_id`): step_id:string, scenario_id:string, step_order:int64, target_kind:string, target_id:string
+- `silver.test_run` (PK `run_id`): run_id:string, build_id:string, tc_id:string, scenario_id:string, loaded_snapshot_ver:string, attempt_no:int64, result:string, duration_sec:int64, executed_at:string, recorded_at:string
+- `silver.defect` (PK `defect_id`): defect_id:string, build_id:string, run_id:string, title:string, severity:string, crash_tag:int64, security_flag:int64, security_detail:string, created_at:string
+- `silver.defect_history` (PK `defect_hist_id`): defect_hist_id:string, defect_id:string, status:string, valid_from:string, valid_until:string, recorded_at:string
+- `silver.crash_report` (PK `crash_id`): crash_id:string, build_id:string, stack_hash:string, occurred_at:string, recorded_at:string
+- `silver.release_waiver` (PK `waiver_id`): waiver_id:string, build_id:string, target_kind:string, target_id:string, approver_role:string, reason_ko:string, expires_at:string, recorded_at:string
+- `event.bot_path_event` (PK `event_id`): event_id:string, run_id:string, build_id:string, quest_id:string, item_id:string, acquisition_mode:string, event_ts:string, recorded_at:string
+- `event.box_trial_log` (PK `trial_id`): trial_id:string, build_id:string, region:string, box_id:string, config_ver:string, condition_code:string, outcome_item_id:string, trial_ts:string, recorded_at:string
+
+## 공식 지표 명칭
+- `OfficialAutoPassRatePct`: 공식 자동화 통과율
+- `UniqueCrashStackCount`: 빌드 고유 크래시 수
+
+# 승인된 공통 업무 사전 (차단 v1 · 확률 v1 · 특별 점검 v1)
+## 엔티티 정의 및 동의어
+- **Zone** (`zone`, 키 `zone_id`, 동의어: 권역, 출현 지역, 사냥터 지역): 몬스터가 출현하고 퀘스트 및 제작소가 배치되는 월드 권역 | 속성: `zone_id`=권역 고유 식별자; `zone_name`=권역 명칭; `min_level`=권장 최소 레벨; `max_level`=권장 최대 레벨; `region_group`=상위 대륙 구분
+- **Monster** (`monster`, 키 `monster_id`, 동의어: 몬스터, 마물, 전투 개체): 필드 및 던전에 출현해 아이템을 드롭하는 전투 개체 | 속성: `monster_id`=몬스터 고유 식별자; `monster_name`=몬스터 명칭; `level`=몬스터 전투 레벨; `monster_rank`=등급(NORMAL, ELITE, BOSS); `unreleased_flag`=미출시 콘텐츠 여부(1=미출시, QA·개발 전용)
+- **MonsterSpawn** (`monster_spawn`, 키 `spawn_id`, 동의어: 몬스터 스폰, 출현 배치): 빌드 순번 구간별로 유효한 몬스터-권역 출현 배치 엔티티 | 속성: `spawn_id`=스폰 행 단일 식별자; `monster_id`=출현 몬스터 식별자; `zone_id`=출현 권역 식별자; `valid_from_seq`=유효 시작 빌드 순번(포함); `valid_until_seq`=유효 종료 빌드 순번(제외, 빈 값은 현재 유효)
+- **Item** (`item`, 키 `item_id`, 동의어: 아이템, 재화·장비·재료): 드롭·제작·상자 추첨으로 획득하고 퀘스트나 장비에 쓰이는 게임 아이템 | 속성: `item_id`=아이템 고유 식별자; `item_name`=아이템 명칭; `category`=아이템 분류(MATERIAL, CONSUMABLE, WEAPON, ARMOR, RELIC, QUEST_KEY); `rarity`=희귀도 등급; `req_level`=착용·사용 요구 레벨; `sell_price`=상점 판매 가격; `unreleased_flag`=미출시 콘텐츠 여부(1=미출시)
+- **DropEntry** (`drop_entry`, 키 `drop_id`, 동의어: 드롭 규칙, 드롭 항목, 전리품 확률 행): 몬스터가 아이템을 드롭하는 확률(만분율)과 유효 빌드 구간을 담는 승격 엔티티 | 속성: `drop_id`=드롭 항목 단일 식별자; `monster_id`=드롭 원천 몬스터 식별자; `item_id`=드롭 보상 아이템 식별자; `rate_bp`=드롭 확률 만분율(10000=100%, 0은 드롭 비활성화); `valid_from_seq`=유효 시작 빌드 순번; `valid_until_seq`=유효 종료 빌드 순번(제외)
+- **Recipe** (`recipe`, 키 `recipe_id`, 동의어: 제작법, 조합식, 크래프팅 레시피): 하위 재료 아이템들을 조합해 상위 아이템을 만드는 제작 정의 | 속성: `recipe_id`=제작법 단일 식별자; `output_item_id`=생산 결과 아이템 식별자; `output_qty`=1회 제작 생산 수량; `station_zone_id`=제작소 위치 권역 식별자; `valid_from_seq`=유효 시작 빌드 순번; `valid_until_seq`=유효 종료 빌드 순번(제외)
+- **RecipeLine** (`recipe_line`, 키 `recipe_line_id`, 동의어: 제작 재료 항목, 투입 재료 행): 제작법 하나에 투입되는 개별 재료 아이템과 수량을 나타내는 승격 엔티티 | 속성: `recipe_line_id`=제작 재료 행 단일 식별자; `recipe_id`=소속 제작법 식별자; `material_item_id`=투입 재료 아이템 식별자; `material_qty`=필요 재료 수량
+- **Quest** (`quest`, 키 `quest_id`, 동의어: 퀘스트, 의뢰, 임무): 권역에서 수행하며 요구 아이템을 제출해 완료하는 퀘스트 | 속성: `quest_id`=퀘스트 고유 식별자; `quest_name`=퀘스트 명칭; `zone_id`=퀘스트 소속 권역 식별자; `quest_type`=유형(MAIN, SIDE, DAILY); `unreleased_flag`=미출시 여부
+- **QuestRequirement** (`quest_requirement`, 키 `qreq_id`, 동의어: 퀘스트 요구 아이템, 임무 완료 조건): 퀘스트 완료에 필요한 아이템과 수량을 연결하는 승격 엔티티 | 속성: `qreq_id`=요구 조건 단일 식별자; `quest_id`=대상 퀘스트 식별자; `item_id`=필요 아이템 식별자; `req_qty`=필요 수량
+- **LootBox** (`loot_box`, 키 `box_id`, 동의어: 확률형 상자, 랜덤 박스, 추첨 상자): 확률형 아이템 상자(최상위 판매 상자 및 중첩 하위 상자) | 속성: `box_id`=상자 고유 식별자; `box_name`=상자 명칭; `box_tier`=계층 구분(TOP 최상위 상자, SUB 하위 중첩 상자); `draw_mode`=추첨 방식(SINGLE_EXCLUSIVE 단일 배타 추첨, PITY_STATEFUL 누적 천장 보정); `pity_limit`=천장 확정 지급 횟수; `unreleased_flag`=미출시 상자 여부
+- **DesignBoxRate** (`design_box_rate`, 키 `design_rate_id`, 동의어: 기획 확률표, 설계 확률 판본): 기획팀이 승인한 상자별 목표 보상 확률 판본(기획 확률) | 속성: `design_rate_id`=기획 확률 행 단일 식별자; `design_ver`=기획 확률 판본 코드; `box_id`=대상 최상위 상자 식별자; `item_id`=보상 아이템 식별자; `expected_rate_bp`=기획 승인 확률 만분율; `approved_at`=기획 승인 시각
+- **BoxConfigEntry** (`box_config_entry`, 키 `box_entry_id`, 동의어: 상자 구성 항목, 서버 추첨 가중치 행): 서버 설정 판본별 상자 내부 구성 가중치(아이템 또는 하위 상자 분기) 승격 엔티티 | 속성: `box_entry_id`=상자 구성 행 단일 식별자; `config_ver`=서버 구성 판본 코드; `box_id`=소속 상자 식별자; `reward_kind`=보상 종류(ITEM 또는 중첩 BOX); `reward_id`=보상 아이템 또는 하위 상자 식별자; `weight_bp`=분기 가중치 만분율(상자·판본별 합계 10000)
+- **Build** (`build`, 키 `build_id`, 동의어: 빌드, 패치 빌드, 릴리스 후보): 출시되었거나 출시 게이트 심사를 받는 게임 빌드 단위 | 속성: `build_id`=빌드 고유 식별자; `build_seq`=빌드 시간순 고유 순번; `version_tag`=버전 태그; `branch_role`=역할(RELEASED 출시본, CANDIDATE 후보본); `parent_build_id`=회귀 비교용 직전 기준 빌드 식별자; `expected_snapshot_ver`=해당 빌드에서 봇이 로드해야 하는 기대 기준 스냅샷 판본; `built_at`=빌드 생성 시각; `plan_cutoff`=재검증 선별 마감 기준 시각; `gate_cutoff`=출시 게이트 판정 기준 시각; `deployed_at`=실제 배포 시각
+- **PatchChange** (`patch_change`, 키 `change_id`, 동의어: 패치 변경, 변경 목록, 체인지리스트): 빌드에 포함된 데이터·설정 변경 내역(이전 값과 새 값이 다를 때만 실질 변경) | 속성: `change_id`=변경 단일 식별자; `build_id`=소속 빌드 식별자; `target_kind`=변경 대상 종류(DROP, ITEM, MONSTER, RECIPE_LINE, LOOT_BOX); `target_id`=변경 대상 식별자; `field_name`=변경 속성명; `old_value`=변경 전 값; `new_value`=변경 후 값; `authored_at`=작성 시각; `recorded_at`=QA 시스템 기록 시각; `tgt_drop_id`=target_kind=DROP일 때 대상 드롭 항목 식별자(그 외 빈 값); `tgt_item_id`=target_kind=ITEM일 때 대상 아이템 식별자(그 외 빈 값); `tgt_monster_id`=target_kind=MONSTER일 때 대상 몬스터 식별자(그 외 빈 값); `tgt_recipe_line_id`=target_kind=RECIPE_LINE일 때 대상 제작 재료 행 식별자(그 외 빈 값); `tgt_box_id`=target_kind=LOOT_BOX일 때 대상 상자 식별자(그 외 빈 값)
+- **ServerBoxConfig** (`server_box_config`, 키 `server_cfg_id`, 동의어: 서버 적용 상자 설정, 로드된 확률 설정): 빌드·권역별로 서버에 실제 로드된 상자 설정 판본 이력(설정 확률의 원천) | 속성: `server_cfg_id`=서버 설정 이력 단일 식별자; `build_id`=적용 빌드 식별자; `region`=서비스 권역(KR, GLOBAL); `box_id`=최상위 상자 식별자; `design_ver`=연결된 기획 판본 코드; `config_ver`=실제 로드된 구성 판본 코드; `effective_from`=서버 적용 시작 시각; `effective_until`=서버 적용 종료 시각(제외); `recorded_at`=기록 시각
+- **ProbPublication** (`prob_publication`, 키 `pub_id`, 동의어: 확률 공시 판본, 게시 확률표): 권역·채널(웹/인게임)별로 이용자에게 게시된 확률 공시 판본 헤더 | 속성: `pub_id`=공시 판본 단일 식별자; `region`=공시 권역; `channel`=공시 채널(WEB 홈페이지, INGAME 게임 내); `box_id`=대상 상자 식별자; `valid_from`=공시 효력 시작 시각; `valid_until`=공시 효력 종료 시각(제외); `published_at`=실제 게시 등록 시각
+- **ProbPublicationEntry** (`prob_publication_entry`, 키 `pub_entry_id`, 동의어: 공시 확률 항목, 표시 확률 행): 공시 판본에 적힌 개별 아이템 표시 확률(공시 확률) | 속성: `pub_entry_id`=공시 항목 단일 식별자; `pub_id`=소속 공시 판본 식별자; `item_id`=표시 아이템 식별자; `published_rate_bp`=공시 표시 확률 만분율; `internal_audit_note`=내부 감사 메모(QA·개발 전용)
+- **TestCase** (`test_case`, 키 `tc_id`, 동의어: 테스트 케이스, 검증 항목, TC): 콘텐츠 단위에 연결된 수동·자동 QA 테스트 케이스 | 속성: `tc_id`=테스트 케이스 고유 식별자; `tc_name`=테스트 명칭; `target_kind`=검증 대상 종류(MONSTER, ITEM, QUEST, LOOT_BOX); `target_id`=검증 대상 식별자; `automated_flag`=자동화 테스트 여부(1=자동화, 0=수동); `status`=활성 상태(ACTIVE, DEPRECATED); `tgt_item_id`=target_kind=ITEM일 때 검증 대상 아이템 식별자(그 외 빈 값); `tgt_monster_id`=target_kind=MONSTER일 때 검증 대상 몬스터 식별자(그 외 빈 값); `tgt_quest_id`=target_kind=QUEST일 때 검증 대상 퀘스트 식별자(그 외 빈 값); `tgt_box_id`=target_kind=LOOT_BOX일 때 검증 대상 상자 식별자(그 외 빈 값)
+- **BotScenario** (`bot_scenario`, 키 `scenario_id`, 동의어: 봇 시나리오, 자동화 플레이 스크립트): 자동화 봇이 정해진 경로를 순회하며 수행하는 플레이 시나리오 | 속성: `scenario_id`=봇 시나리오 고유 식별자; `scenario_name`=시나리오 명칭; `status`=활성 상태(ACTIVE, DEPRECATED); `est_minutes`=1회 실행 예상 소요 분
+- **ScenarioStep** (`scenario_step`, 키 `step_id`, 동의어: 봇 시나리오 단계, 시나리오 경유지): 봇 시나리오가 실행 전에 정의상 거치도록 설계된 단계별 대상 콘텐츠 | 속성: `step_id`=단계 단일 식별자; `scenario_id`=소속 봇 시나리오 식별자; `step_order`=실행 순서; `target_kind`=경유 대상 종류; `target_id`=경유 대상 식별자
+- **TestRun** (`test_run`, 키 `run_id`, 동의어: 테스트 실행, 수행 기록): 빌드에서 테스트 케이스를 실행한 시도별 요약 기록 | 속성: `run_id`=실행 고유 식별자; `build_id`=대상 빌드 식별자; `tc_id`=실행한 테스트 케이스 식별자; `scenario_id`=수행한 봇 시나리오 식별자; `loaded_snapshot_ver`=실행 당시 자동화 봇이 실제 로드한 기준 스냅샷 판본; `attempt_no`=재시도 순번(최대값이 최신 실행); `result`=실행 결과(PASS, FAIL, BLOCKED, SKIPPED); `duration_sec`=소요 초; `executed_at`=실행 완료 시각; `recorded_at`=결과 수집 시각
+- **Defect** (`defect`, 키 `defect_id`, 동의어: 결함, 버그, 이슈): 빌드에서 보고된 결함 헤더(상태는 DefectHistory에서 시점별로 판정) | 속성: `defect_id`=결함 고유 식별자; `build_id`=발견 빌드 식별자; `run_id`=연결된 테스트 실행 식별자; `title`=결함 제목; `severity`=심각도(S1 치명, S2 중대, S3 일반, S4 경미); `crash_tag`=클라이언트·서버 크래시 동반 여부(1=크래시); `security_flag`=보안 취약점 여부(1=보안팀 전용); `security_detail`=보안 취약점 상세(보안팀 전용 열); `created_at`=결함 등록 시각
+- **DefectHistory** (`defect_history`, 키 `defect_hist_id`, 동의어: 결함 상태 이력, 버그 전이 기록): 결함 상태(OPEN, FIXED_PENDING_VERIFY, VERIFIED_CLOSED, DEFERRED)의 시점별 이력 | 속성: `defect_hist_id`=결함 이력 단일 식별자; `defect_id`=대상 결함 식별자; `status`=결함 상태(FIXED_PENDING_VERIFY는 수정 후 검증 대기로 미해결); `valid_from`=상태 유효 시작 시각; `valid_until`=상태 유효 종료 시각(제외); `recorded_at`=이력 기록 시각
+- **CrashReport** (`crash_report`, 키 `crash_id`, 동의어: 크래시 보고, 비정상 종료 로그): 실행 중 수집된 개별 크래시 덤프 보고(고유 크래시는 stack_hash 기준 중복 제거) | 속성: `crash_id`=크래시 보고 단일 식별자; `build_id`=발생 빌드 식별자; `stack_hash`=콜스택 해시(동일 원인은 같은 해시); `occurred_at`=발생 시각; `recorded_at`=수집 시각
+- **ReleaseWaiver** (`release_waiver`, 키 `waiver_id`, 동의어: 출시 예외 승인, 조건부 웨이버, 게이트 예외 기록): 외부 승인 시스템(Fabric SQL DB)에 기록된 조건부 출시 예외 승인 이력(유효 기간 안의 RELEASE_MGR 승인만 차단 해제) | 속성: `waiver_id`=예외 승인 단일 식별자; `build_id`=대상 빌드 식별자; `target_kind`=예외 대상 종류(DEFECT, TEST_CASE, QUEST); `target_id`=예외 대상 식별자; `approver_role`=승인권자 역할(RELEASE_MGR만 출시 차단 해제 가능); `reason_ko`=예외 승인 사유; `expires_at`=예외 효력 만료 시각(eval_cutoff < expires_at 이어야 유효); `recorded_at`=승인 시스템 기록 시각
+- **BotPathEvent** (`bot_path_event`, 키 `event_id`, 동의어: 봇 경로 이벤트, 아이템 획득 경로 로그): Eventhouse 시계열: 봇이 테스트 중 필수 아이템을 실제 드롭·제작으로 새로 얻었는지(NEW_ACQUISITION) 사전 보유(PRE_SEEDED)로 우회했는지 남기는 이벤트 | 속성: `event_id`=이벤트 단일 식별자; `run_id`=소속 테스트 실행 식별자; `build_id`=빌드 식별자; `quest_id`=수행 퀘스트 식별자; `item_id`=대상 아이템 식별자; `acquisition_mode`=획득 방식(NEW_ACQUISITION 신규 획득 검증, PRE_SEEDED 사전 보유 우회, FAILED_DROP 획득 실패); `event_ts`=이벤트 발생 시각; `recorded_at`=Eventhouse 수집 시각
+- **BoxTrialLog** (`box_trial_log`, 키 `trial_id`, 동의어: 상자 추첨 로그, 봇 개봉 시도 기록): Eventhouse 시계열: 검증 봇이 확률형 상자를 반복 개봉한 개별 추첨 결과(관측 빈도의 원천) | 속성: `trial_id`=추첨 시도 단일 식별자; `build_id`=검증 빌드 식별자; `region`=검증 권역; `box_id`=개봉한 최상위 상자 식별자; `config_ver`=적용 구성 판본; `condition_code`=시도 조건(BASE_DRAW 단일 기본 추첨, MIXED_STATE 천장 누적 혼합); `outcome_item_id`=배출된 아이템 식별자; `trial_ts`=개봉 시각; `recorded_at`=로그 수집 시각
+
+## 엔티티 관계 및 조인 방향
+- `SpawnInZone`: `MonsterSpawn`(`monster_spawn.zone_id`) -> `Zone`(`zone.zone_id`) — 몬스터 스폰 배치가 속한 출현 권역
+- `SpawnOfMonster`: `MonsterSpawn`(`monster_spawn.monster_id`) -> `Monster`(`monster.monster_id`) — 스폰 배치의 대상 몬스터
+- `DropFromMonster`: `DropEntry`(`drop_entry.monster_id`) -> `Monster`(`monster.monster_id`) — 드롭 항목을 배출하는 몬스터
+- `DropYieldsItem`: `DropEntry`(`drop_entry.item_id`) -> `Item`(`item.item_id`) — 드롭 항목이 제공하는 아이템
+- `RecipeProducesItem`: `Recipe`(`recipe.output_item_id`) -> `Item`(`item.item_id`) — 제작법이 완성해 내는 결과 아이템
+- `RecipeAtZone`: `Recipe`(`recipe.station_zone_id`) -> `Zone`(`zone.zone_id`) — 제작소가 위치한 권역
+- `RecipeLineOfRecipe`: `RecipeLine`(`recipe_line.recipe_id`) -> `Recipe`(`recipe.recipe_id`) — 투입 재료 행이 속한 제작법
+- `RecipeLineUsesItem`: `RecipeLine`(`recipe_line.material_item_id`) -> `Item`(`item.item_id`) — 제작에 투입되는 하위 재료 아이템
+- `QuestInZone`: `Quest`(`quest.zone_id`) -> `Zone`(`zone.zone_id`) — 퀘스트 진행 권역
+- `QuestReqOfQuest`: `QuestRequirement`(`quest_requirement.quest_id`) -> `Quest`(`quest.quest_id`) — 요구 아이템 조건이 속한 퀘스트
+- `QuestReqNeedsItem`: `QuestRequirement`(`quest_requirement.item_id`) -> `Item`(`item.item_id`) — 퀘스트 완료에 필요한 아이템
+- `DesignRateForBox`: `DesignBoxRate`(`design_box_rate.box_id`) -> `LootBox`(`loot_box.box_id`) — 기획 확률이 정의된 상자
+- `DesignRateForItem`: `DesignBoxRate`(`design_box_rate.item_id`) -> `Item`(`item.item_id`) — 기획 확률의 대상 보상 아이템
+- `BoxEntryOfBox`: `BoxConfigEntry`(`box_config_entry.box_id`) -> `LootBox`(`loot_box.box_id`) — 구성 가중치 행이 속한 상자
+- `ServerConfigForBuild`: `ServerBoxConfig`(`server_box_config.build_id`) -> `Build`(`build.build_id`) — 상자 설정이 적용된 빌드
+- `ServerConfigForBox`: `ServerBoxConfig`(`server_box_config.box_id`) -> `LootBox`(`loot_box.box_id`) — 서버 설정의 대상 상자
+- `PublicationForBox`: `ProbPublication`(`prob_publication.box_id`) -> `LootBox`(`loot_box.box_id`) — 공시 판본의 대상 상자
+- `PubEntryOfPublication`: `ProbPublicationEntry`(`prob_publication_entry.pub_id`) -> `ProbPublication`(`prob_publication.pub_id`) — 공시 항목이 속한 공시 판본 헤더
+- `PubEntryForItem`: `ProbPublicationEntry`(`prob_publication_entry.item_id`) -> `Item`(`item.item_id`) — 공시 확률이 표시된 아이템
+- `ChangeInBuild`: `PatchChange`(`patch_change.build_id`) -> `Build`(`build.build_id`) — 패치 변경이 속한 빌드
+- `StepOfScenario`: `ScenarioStep`(`scenario_step.scenario_id`) -> `BotScenario`(`bot_scenario.scenario_id`) — 경유 단계가 속한 봇 시나리오
+- `RunInBuild`: `TestRun`(`test_run.build_id`) -> `Build`(`build.build_id`) — 테스트 실행이 수행된 빌드
+- `RunOfTestCase`: `TestRun`(`test_run.tc_id`) -> `TestCase`(`test_case.tc_id`) — 실행된 테스트 케이스
+- `DefectInBuild`: `Defect`(`defect.build_id`) -> `Build`(`build.build_id`) — 결함이 발견된 빌드
+- `HistoryOfDefect`: `DefectHistory`(`defect_history.defect_id`) -> `Defect`(`defect.defect_id`) — 상태 이력이 속한 결함
+- `CrashInBuild`: `CrashReport`(`crash_report.build_id`) -> `Build`(`build.build_id`) — 크래시가 보고된 빌드
+- `WaiverInBuild`: `ReleaseWaiver`(`release_waiver.build_id`) -> `Build`(`build.build_id`) — 조건부 예외 승인이 부여된 빌드
+- `PathEventOfRun`: `BotPathEvent`(`bot_path_event.run_id`) -> `TestRun`(`test_run.run_id`) — 획득 경로 이벤트가 발생한 테스트 실행
+- `PathEventForItem`: `BotPathEvent`(`bot_path_event.item_id`) -> `Item`(`item.item_id`) — 경로 이벤트가 기록한 아이템
+- `TrialInBuild`: `BoxTrialLog`(`box_trial_log.build_id`) -> `Build`(`build.build_id`) — 상자 개봉 시도가 수행된 빌드
+- `TrialOfBox`: `BoxTrialLog`(`box_trial_log.box_id`) -> `LootBox`(`loot_box.box_id`) — 개봉한 최상위 상자
+- `ChangeTargetsDrop`: `PatchChange`(`patch_change.tgt_drop_id`) -> `DropEntry`(`drop_entry.drop_id`) — 변경이 직접 가리키는 드롭 항목
+- `ChangeTargetsItem`: `PatchChange`(`patch_change.tgt_item_id`) -> `Item`(`item.item_id`) — 변경이 직접 가리키는 아이템
+- `ChangeTargetsMonster`: `PatchChange`(`patch_change.tgt_monster_id`) -> `Monster`(`monster.monster_id`) — 변경이 직접 가리키는 몬스터
+- `ChangeTargetsRecipeLine`: `PatchChange`(`patch_change.tgt_recipe_line_id`) -> `RecipeLine`(`recipe_line.recipe_line_id`) — 변경이 직접 가리키는 제작 재료 행
+- `ChangeTargetsBox`: `PatchChange`(`patch_change.tgt_box_id`) -> `LootBox`(`loot_box.box_id`) — 변경이 직접 가리키는 상자
+- `TestCoversItem`: `TestCase`(`test_case.tgt_item_id`) -> `Item`(`item.item_id`) — 테스트 케이스가 검증하는 아이템
+- `TestCoversMonster`: `TestCase`(`test_case.tgt_monster_id`) -> `Monster`(`monster.monster_id`) — 테스트 케이스가 검증하는 몬스터
+- `TestCoversQuest`: `TestCase`(`test_case.tgt_quest_id`) -> `Quest`(`quest.quest_id`) — 테스트 케이스가 검증하는 퀘스트
+- `TestCoversBox`: `TestCase`(`test_case.tgt_box_id`) -> `LootBox`(`loot_box.box_id`) — 테스트 케이스가 검증하는 상자
+
+## 공식 업무 규칙
+- **EffectivePatchChange**: 패치 변경은 recorded_at <= cutoff 이고 old_value != new_value 일 때만 실질 변경으로 인정하며, 값이 같은 재저장(old_value == new_value)은 영향 범위에서 제외한다.
+- **TeamPatchScopes**: ACTIVE 항목만 대상으로 개발팀 변경 범위는 실질 변경의 직접 객체 테스트, QA 재검증 대상은 드롭·다단계 제작·중첩 상자·퀘스트 전방 의존 폐포의 테스트, 기획 연관 권역 테스트는 직접 객체와 같은 출현 zone_id 또는 같은 item.category의 테스트, 자동화팀 봇 재실행 대상은 정적 단계가 재검증 폐포를 지나는 활성 봇 시나리오다.
+- **SpecialRetestPolicy**: 특별 점검 대상(SpecialRetestPolicy v1)은 QA 재검증 대상(실질 변경의 의존 폐포에 속한 ACTIVE 테스트 케이스)과 같다.
+- **OfficialAutoPassRate**: 공식 자동화 통과율은 ACTIVE이면서 automated_flag=1인 테스트 케이스의 최신 실행(attempt_no 최대) 가운데 PASS / (PASS + FAIL) * 100 이며, BLOCKED·SKIPPED·미실행은 분자와 분모에서 모두 제외한다.
+- **RetestRunPass**: 재검증 실행 통과(정의 소유: QA_DEV)는 QA 재검증 대상 테스트 가운데 해당 빌드의 최신 실행(attempt_no 최대)이 PASS이고 TestRun.loaded_snapshot_ver가 Build.expected_snapshot_ver와 같은 테스트다. 획득 경로는 따지지 않으며, 이것만으로는 출시 판정의 검증 완료로 인정되지 않는다.
+- **PathVerifiedPass**: 출시 인정 검증 완료(정의 소유: RELEASE_MGR, 별칭 경로 검증 통과)는 재검증 실행 통과 가운데 재검증 폐포 필수 아이템 모두 BotPathEvent에서 NEW_ACQUISITION이 확인된 테스트(VERIFIED)다. 최신 실행이 PASS여도 TestRun.loaded_snapshot_ver가 Build.expected_snapshot_ver와 다르면 STALE_SNAPSHOT(차단 사유)이며, 스냅샷이 일치할 때 PRE_SEEDED나 FAILED_DROP이면 BYPASSED(차단), 미수집이면 HOLD_UNOBSERVED(보류)로 구분한다.
+- **BlockerPolicy**: 출시 차단 결함(BlockerPolicy v1)은 기준 시각까지 등록(recorded_at <= cutoff)되고 당시 유효 상태가 OPEN 또는 FIXED_PENDING_VERIFY인 S1·S2 결함이다. VERIFIED_CLOSED와 DEFERRED는 차단하지 않는다.
+- **FlattenedBoxAndAlignment**: SINGLE_EXCLUSIVE 상자의 설정 확률은 BoxConfigEntry의 직접 아이템 가중치와 하위 BOX 분기 확률 곱을 모든 배타 경로에 대해 합산해 구하며, 기획 확률(DesignBoxRate)·서버 설정 확률(ServerBoxConfig)·공시 확률(ProbPublicationEntry)을 비교해 ALIGNED, PUB_LAG_WINDOW, PUB_ERROR, SERVER_CONFIG_DRIFT, MISSING_RECORD를 판정한다.
+- **ProbTolerance**: 봇 표본 선별(ProbTolerance v1)은 PITY_STATEFUL 상자의 MIXED_STATE 시도를 HOLD_STATEFUL로 보류하고, SINGLE_EXCLUSIVE 상자는 유효 시도 N < 2000이면 HOLD_INSUFFICIENT_TRIALS로 보류하며, N >= 2000일 때 서버 설정 확률 대비 양측 z > 2.807이면 ANOMALY_SIGNAL, 이하이면 NO_ANOMALY_DETECTED로 분류한다.
+- **ReleaseGateVerdict**: 후보 빌드의 출시 게이트는 차단 결함, 획득 불가 퀘스트, 미실행·실패·STALE_SNAPSHOT·BYPASSED 재검증 테스트(단 ReleaseWaiver에 recorded_at <= knowledge_cutoff 및 eval_cutoff < expires_at 인 RELEASE_MGR 승인이 있는 결함·테스트·퀘스트는 제외), 공시 불일치·이상 징후 상자(예외 불가)가 있으면 BLOCK, 차단 없이 미수집 경로·표본 보류 상자가 있으면 HOLD, 둘 다 없으면 SHIP이다.

@@ -1,0 +1,9 @@
+﻿관계,기존원본열,연결대상열,기존재검증규칙직접참조,새재검증규칙참조,새증거규칙참조,값변경실험의최초그래프관계수
+ChangeTargetsDrop,silver.patch_change.tgt_drop_id,silver.drop_entry.drop_id,0,1,1,2
+DropFromMonster,silver.drop_entry.monster_id,silver.monster.monster_id,0,1,0,118
+DropYieldsItem,silver.drop_entry.item_id,silver.item.item_id,1,1,1,118
+QuestReqNeedsItem,silver.quest_requirement.item_id,silver.item.item_id,1,1,1,32
+QuestReqOfQuest,silver.quest_requirement.quest_id,silver.quest.quest_id,0,1,1,32
+TestCoversItem,silver.test_case.tgt_item_id,silver.item.item_id,0,1,1,15
+TestCoversMonster,silver.test_case.tgt_monster_id,silver.monster.monster_id,0,1,0,7
+TestCoversQuest,silver.test_case.tgt_quest_id,silver.quest.quest_id,0,1,1,29

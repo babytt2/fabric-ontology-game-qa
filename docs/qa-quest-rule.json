@@ -1,0 +1,23 @@
+{
+  "schema": "drop-evidence-2",
+  "rules": [
+    {
+      "name": "DropRetestScope",
+      "statement_ko": "기준 시각까지 기록된 실질 드롭 확률 변경에서 재검증할 활성 테스트를 고른다. 해당 빌드에 유효한 드롭과 직접 연결된 몬스터, 아이템, 그 아이템을 완료 조건으로 요구하는 퀘스트를 포함한다. 같은 몬스터의 다른 드롭으로 범위를 넓히지 않는다.",
+      "entities": ["PatchChange", "DropEntry", "Monster", "Item", "QuestRequirement", "Quest", "TestCase"],
+      "relationships": [
+        "ChangeTargetsDrop", "DropFromMonster", "DropYieldsItem", "QuestReqNeedsItem",
+        "QuestReqOfQuest", "TestCoversQuest", "TestCoversItem", "TestCoversMonster"
+      ]
+    },
+    {
+      "name": "DropEvidenceScope",
+      "statement_ko": "변경 아이템을 직접 검증하거나 완료 조건으로 요구하는 퀘스트의 활성 테스트에만 그 아이템의 신규 획득 증거를 요구한다. 전투만 검증하는 테스트는 제외한다. 빌드별 최신 유효 시도와 동일한 실행 번호로 획득 이력을 확인한다. 사전 지급으로 우회하면 차단하고 필요한 기록이 도착하지 않았으면 보류한다.",
+      "entities": ["PatchChange", "DropEntry", "Item", "QuestRequirement", "Quest", "TestCase"],
+      "relationships": [
+        "ChangeTargetsDrop", "DropYieldsItem", "QuestReqNeedsItem",
+        "QuestReqOfQuest", "TestCoversQuest", "TestCoversItem"
+      ]
+    }
+  ]
+}

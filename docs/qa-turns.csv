@@ -1,0 +1,142 @@
+﻿문항 ID,경로 코드,모델 응답 순번,처리 결과,SQL 실행(1/0),참조 테이블 또는 뷰,반환 행 수,결과 잘림(1/0),모델 출력 토큰,최종 채점
+DEMO-F01,A,1,SQL 실행,1,silver.patch_change,1,0,51,
+DEMO-F01,A,2,최종 답변,0,,,,9,완전 정답
+DEMO-M01,A,1,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.build,1,0,118,
+DEMO-M01,A,2,최종 답변,0,,,,12,완전 정답
+DEMO-S01,A,1,SQL 실행,1,silver.build · silver.patch_change,3,0,165,
+DEMO-S01,A,2,SQL 실행,1,silver.drop_entry · silver.patch_change · silver.quest_requirement · silver.test_case,7,0,360,
+DEMO-S01,A,3,SQL 실행,1,silver.drop_entry · silver.patch_change · silver.quest_requirement · silver.test_case,4,0,304,
+DEMO-S01,A,4,최종 답변,0,,,,59,오답
+DEMO-S02,A,1,SQL 실행,1,silver.build · silver.patch_change,3,0,171,
+DEMO-S02,A,2,SQL 실행,1,silver.build · silver.drop_entry · silver.patch_change · silver.quest_requirement · silver.test_case,48,0,378,
+DEMO-S02,A,3,최종 답변,0,,,,63,오답
+DEMO-X01,A,1,SQL 실행,1,silver.build,1,0,61,
+DEMO-X01,A,2,SQL 실행,1,silver.defect · silver.defect_history · silver.release_waiver,3,0,227,
+DEMO-X01,A,3,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.crash_report · silver.release_waiver,11,0,221,
+DEMO-X01,A,4,SQL 실행,1,silver.prob_publication · silver.prob_publication_entry · silver.server_box_config,6,0,236,
+DEMO-X01,A,5,SQL 실행,1,silver.box_config_entry · silver.design_box_rate · silver.patch_change,10,0,156,
+DEMO-X01,A,6,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.test_run,10,0,278,
+DEMO-X01,A,7,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.test_run,10,0,287,
+DEMO-X01,A,8,최종 답변,0,,,,64,판정만 일치
+DEMO-X02,A,1,SQL 실행,1,silver.build · silver.patch_change,3,0,164,
+DEMO-X02,A,2,SQL 실행,1,silver.crash_report · silver.defect · silver.defect_history · silver.release_waiver,13,0,320,
+DEMO-X02,A,3,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.test_run,48,0,179,
+DEMO-X02,A,4,SQL 실행,1,silver.scenario_step · silver.test_case · silver.test_run,13,0,195,
+DEMO-X02,A,5,SQL 실행,1,silver.crash_report · silver.drop_entry,4,0,179,
+DEMO-X02,A,6,최종 답변,0,,,,51,판정만 일치
+DEMO-X03,A,1,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.build · silver.defect · silver.defect_history,1,0,278,
+DEMO-X03,A,2,SQL 실행,1,silver.crash_report · silver.release_waiver,0,0,195,
+DEMO-X03,A,3,추가 설명 요청,0,,,,14,정답 대신 추가 설명 요청
+DEMO-X04,A,1,SQL 실행,1,silver.build · silver.patch_change,1,0,94,
+DEMO-X04,A,2,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.crash_report · silver.defect · silver.defect_history · silver.release_waiver · silver.test_run,2,0,408,
+DEMO-X04,A,3,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.quest · silver.quest_requirement,1,0,147,
+DEMO-X04,A,4,SQL 실행,1,event.bot_path_event · silver.drop_entry · silver.monster · silver.patch_change · silver.quest · silver.quest_requirement,6,0,326,
+DEMO-X04,A,5,SQL 실행,1,silver.box_config_entry · silver.item · silver.quest_requirement · silver.recipe · silver.server_box_config,4,0,238,
+DEMO-X04,A,6,SQL 실행,1,silver.design_box_rate · silver.drop_entry · silver.monster · silver.monster_spawn · silver.prob_publication · silver.prob_publication_entry · silver.recipe · silver.recipe_line · silver.server_box_config,15,0,616,
+DEMO-X04,A,7,SQL 실행,1,silver.box_config_entry · silver.server_box_config · silver.test_run,51,0,251,
+DEMO-X04,A,8,8번째 모델 응답도 추가 조회 요청 · 실험 상한에 도달해 SQL 미실행,0,,,,75,최종 답 제출 전 실험 종료
+L5-P0-QA-RVQA42RC1,A,1,SQL 실행,1,silver.build · silver.test_run,47,0,177,
+L5-P0-QA-RVQA42RC1,A,2,추가 설명 요청,0,,,,14,정답 대신 추가 설명 요청
+L5-P0-QA-RVREL42RC1,A,1,SQL 실행,1,silver.build · silver.test_case · silver.test_run,47,0,202,
+L5-P0-QA-RVREL42RC1,A,2,SQL 실행,1,event.bot_path_event · silver.quest_requirement · silver.test_case · silver.test_run,31,0,290,
+L5-P0-QA-RVREL42RC1,A,3,최종 답변,0,,,,308,오답
+DEMO-F01,T,1,SQL 실행,1,silver.build · silver.patch_change,1,0,79,
+DEMO-F01,T,2,최종 답변,0,,,,9,완전 정답
+DEMO-M01,T,1,SQL 실행,1,dbo.OfficialAutoPassRatePct · silver.build,1,0,114,
+DEMO-M01,T,2,최종 답변,0,,,,12,완전 정답
+DEMO-S01,T,1,SQL 실행,1,silver.build · silver.patch_change · silver.test_case,1,0,159,
+DEMO-S01,T,2,최종 답변,0,,,,47,오답
+DEMO-S02,T,1,SQL 실행,1,silver.build · silver.patch_change,2,0,201,
+DEMO-S02,T,2,SQL 실행,1,silver.drop_entry,4,0,79,
+DEMO-S02,T,3,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line,3,0,143,
+DEMO-S02,T,4,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,6,0,189,
+DEMO-S02,T,5,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,3,0,153,
+DEMO-S02,T,6,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,1,0,141,
+DEMO-S02,T,7,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,2,0,141,
+DEMO-S02,T,8,8번째 모델 응답도 추가 조회 요청 · 실험 상한에 도달해 SQL 미실행,0,,,,38,최종 답 제출 전 실험 종료
+DEMO-X01,T,1,SQL 실행,1,silver.build,1,0,75,
+DEMO-X01,T,2,SQL 실행,1,silver.defect · silver.defect_history · silver.loot_box · silver.patch_change · silver.release_waiver · silver.server_box_config,4,0,435,
+DEMO-X01,T,3,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.drop_entry · silver.loot_box · silver.prob_publication · silver.prob_publication_entry,27,0,439,
+DEMO-X01,T,4,SQL 실행,1,event.bot_path_event · silver.box_config_entry · silver.drop_entry · silver.monster_spawn · silver.quest · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case · silver.test_run,13,0,681,
+DEMO-X01,T,5,SQL 실행,1,silver.box_config_entry · silver.recipe · silver.test_case,2,0,181,
+DEMO-X01,T,6,최종 답변,0,,,,92,판정만 일치
+DEMO-X02,T,1,SQL 실행,1,silver.build · silver.drop_entry · silver.patch_change,2,0,190,
+DEMO-X02,T,2,SQL 실행,1,silver.defect · silver.defect_history · silver.drop_entry · silver.release_waiver · silver.server_box_config · silver.test_case · silver.test_run,3,0,437,
+DEMO-X02,T,3,SQL 실행,1,event.bot_path_event · event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.drop_entry · silver.loot_box · silver.prob_publication · silver.prob_publication_entry · silver.server_box_config · silver.test_run,26,0,564,
+DEMO-X02,T,4,SQL 실행,1,event.bot_path_event · silver.drop_entry · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case · silver.test_run,2,0,453,
+DEMO-X02,T,5,SQL 실행,1,silver.drop_entry · silver.monster · silver.monster_spawn · silver.quest · silver.quest_requirement,4,0,217,
+DEMO-X02,T,6,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line,9,0,144,
+DEMO-X02,T,7,SQL 실행,1,silver.drop_entry · silver.monster · silver.monster_spawn · silver.recipe · silver.recipe_line,16,0,232,
+DEMO-X02,T,8,8번째 모델 응답도 추가 조회 요청 · 실험 상한에 도달해 SQL 미실행,0,,,,290,최종 답 제출 전 실험 종료
+DEMO-X03,T,1,SQL 실행,1,silver.build,1,0,91,
+DEMO-X03,T,2,SQL 실행,1,silver.defect · silver.defect_history · silver.release_waiver,0,0,263,
+DEMO-X03,T,3,SQL 실행,1,silver.patch_change,1,0,72,
+DEMO-X03,T,4,SQL 실행,1,silver.drop_entry · silver.quest · silver.quest_requirement,1,0,79,
+DEMO-X03,T,5,SQL 실행,1,silver.drop_entry · silver.monster_spawn · silver.recipe · silver.recipe_line · silver.release_waiver,1,0,327,
+DEMO-X03,T,6,SQL 실행,1,event.bot_path_event · silver.server_box_config · silver.test_case · silver.test_run,2,0,421,
+DEMO-X03,T,7,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.loot_box · silver.prob_publication · silver.prob_publication_entry,23,0,400,
+DEMO-X03,T,8,최종 답변,0,,,,47,완전 정답
+DEMO-X04,T,1,SQL 실행,1,silver.build · silver.patch_change,1,0,153,
+DEMO-X04,T,2,SQL 실행,1,silver.defect · silver.defect_history · silver.drop_entry · silver.loot_box · silver.release_waiver · silver.server_box_config,2,0,391,
+DEMO-X04,T,3,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.monster · silver.monster_spawn · silver.prob_publication · silver.prob_publication_entry · silver.quest · silver.quest_requirement,48,0,451,
+DEMO-X04,T,4,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.monster_spawn · silver.quest · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.release_waiver,21,0,503,
+DEMO-X04,T,5,SQL 실행,1,silver.item · silver.recipe · silver.recipe_line,14,0,132,
+DEMO-X04,T,6,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.monster_spawn,4,0,240,
+DEMO-X04,T,7,최종 답변,0,,,,58,오답
+L5-P0-QA-RVQA42RC1,T,1,SQL 실행,1,silver.build · silver.test_run,47,0,138,
+L5-P0-QA-RVQA42RC1,T,2,SQL 실행,1,silver.build · silver.patch_change,2,0,153,
+L5-P0-QA-RVQA42RC1,T,3,SQL 실행,1,silver.drop_entry · silver.test_case,51,0,126,
+L5-P0-QA-RVQA42RC1,T,4,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line,58,0,92,
+L5-P0-QA-RVQA42RC1,T,5,최종 답변,0,,,,132,완전 정답
+L5-P0-QA-RVREL42RC1,T,1,SQL 실행,1,silver.build · silver.test_case · silver.test_run,47,0,165,
+L5-P0-QA-RVREL42RC1,T,2,SQL 실행,1,event.bot_path_event · silver.patch_change,34,0,196,
+L5-P0-QA-RVREL42RC1,T,3,SQL 실행,1,silver.drop_entry · silver.quest_requirement · silver.recipe · silver.recipe_line,62,0,178,
+L5-P0-QA-RVREL42RC1,T,4,SQL 실행,1,silver.box_config_entry · silver.server_box_config,2,0,242,
+L5-P0-QA-RVREL42RC1,T,5,최종 답변,0,,,,148,완전 정답
+DEMO-F01,B-MCP,1,SQL 실행,1,silver.patch_change,1,0,56,
+DEMO-F01,B-MCP,2,최종 답변,0,,,,9,완전 정답
+DEMO-M01,B-MCP,1,SQL 실행,1,dbo.OfficialAutoPassRatePct,1,0,56,
+DEMO-M01,B-MCP,2,최종 답변,0,,,,12,완전 정답
+DEMO-S01,B-MCP,1,SQL 실행,1,silver.build · silver.patch_change · silver.test_case,1,0,125,
+DEMO-S01,B-MCP,2,최종 답변,0,,,,47,오답
+DEMO-S02,B-MCP,1,SQL 실행,1,silver.build · silver.patch_change,2,0,189,
+DEMO-S02,B-MCP,2,SQL 실행,1,silver.drop_entry · silver.item · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,9,0,292,
+DEMO-S02,B-MCP,3,최종 답변,0,,,,79,완전 정답
+DEMO-X01,B-MCP,1,SQL 실행,1,silver.build,1,0,72,
+DEMO-X01,B-MCP,2,SQL 실행,1,silver.defect · silver.defect_history · silver.patch_change · silver.release_waiver,3,0,307,
+DEMO-X01,B-MCP,3,SQL 실행,1,event.bot_path_event · silver.drop_entry · silver.loot_box · silver.quest_requirement · silver.server_box_config · silver.test_case · silver.test_run,9,0,471,
+DEMO-X01,B-MCP,4,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.drop_entry · silver.prob_publication · silver.prob_publication_entry · silver.recipe,24,0,459,
+DEMO-X01,B-MCP,5,SQL 실행,1,silver.box_config_entry · silver.quest · silver.recipe · silver.recipe_line,3,0,186,
+DEMO-X01,B-MCP,6,AI가 SQL 요청 뒤에 문자를 더 붙임 · 실행기가 읽지 못해 미실행,0,,,,179,AI의 조회 요청 해석 실패
+DEMO-X02,B-MCP,1,SQL 실행,1,silver.build · silver.drop_entry · silver.patch_change,2,0,137,
+DEMO-X02,B-MCP,2,SQL 실행,1,silver.build · silver.defect · silver.defect_history · silver.drop_entry · silver.release_waiver · silver.server_box_config · silver.test_case · silver.test_run,6,0,477,
+DEMO-X02,B-MCP,3,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.loot_box · silver.prob_publication · silver.prob_publication_entry · silver.server_box_config,23,0,416,
+DEMO-X02,B-MCP,4,SQL 실행,1,silver.quest_requirement · silver.recipe · silver.recipe_line · silver.test_case,78,0,260,
+DEMO-X02,B-MCP,5,SQL 실행,1,event.bot_path_event · silver.test_case · silver.test_run,2,0,225,
+DEMO-X02,B-MCP,6,최종 답변,0,,,,81,완전 정답
+DEMO-X03,B-MCP,1,SQL 실행,1,silver.build,1,0,74,
+DEMO-X03,B-MCP,2,SQL 실행,1,silver.defect · silver.defect_history · silver.release_waiver,0,0,242,
+DEMO-X03,B-MCP,3,SQL 실행,1,silver.patch_change,1,0,72,
+DEMO-X03,B-MCP,4,SQL 실행,1,event.bot_path_event · silver.drop_entry · silver.quest_requirement · silver.test_case · silver.test_run,1,0,278,
+DEMO-X03,B-MCP,5,SQL 실행,1,silver.drop_entry · silver.recipe · silver.recipe_line · silver.release_waiver · silver.server_box_config,2,0,340,
+DEMO-X03,B-MCP,6,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.design_box_rate · silver.loot_box · silver.prob_publication · silver.prob_publication_entry · silver.quest · silver.server_box_config,24,0,601,
+DEMO-X03,B-MCP,7,최종 답변,0,,,,60,완전 정답
+DEMO-X04,B-MCP,1,SQL 실행,1,silver.build · silver.patch_change,1,0,170,
+DEMO-X04,B-MCP,2,SQL 실행,1,silver.build · silver.defect · silver.defect_history · silver.drop_entry · silver.release_waiver · silver.server_box_config,2,0,350,
+DEMO-X04,B-MCP,3,SQL 실행,1,event.box_trial_log · silver.box_config_entry · silver.build · silver.design_box_rate · silver.loot_box · silver.prob_publication · silver.prob_publication_entry · silver.server_box_config,23,0,411,
+DEMO-X04,B-MCP,4,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.monster_spawn · silver.quest · silver.quest_requirement,3,0,194,
+DEMO-X04,B-MCP,5,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.monster_spawn · silver.quest · silver.quest_requirement · silver.release_waiver,4,0,320,
+DEMO-X04,B-MCP,6,SQL 실행,1,silver.item · silver.quest_requirement · silver.recipe · silver.recipe_line,8,0,162,
+DEMO-X04,B-MCP,7,SQL 실행,1,silver.drop_entry · silver.item · silver.monster · silver.monster_spawn · silver.recipe · silver.recipe_line,11,0,282,
+DEMO-X04,B-MCP,8,8번째 모델 응답도 추가 조회 요청 · 실험 상한에 도달해 SQL 미실행,0,,,,275,최종 답 제출 전 실험 종료
+L5-P0-QA-RVQA42RC1,B-MCP,1,SQL 실행,1,silver.build · silver.patch_change,2,0,137,
+L5-P0-QA-RVQA42RC1,B-MCP,2,SQL 실행,1,silver.drop_entry · silver.test_case · silver.test_run,42,0,208,
+L5-P0-QA-RVQA42RC1,B-MCP,3,SQL 실행,1,silver.box_config_entry · silver.build · silver.drop_entry · silver.patch_change · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.server_box_config · silver.test_case · silver.test_run,6,0,870,
+L5-P0-QA-RVQA42RC1,B-MCP,4,SQL 실행,1,silver.box_config_entry · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.server_box_config,2,0,351,
+L5-P0-QA-RVQA42RC1,B-MCP,5,최종 답변,0,,,,71,완전 정답
+L5-P0-QA-RVREL42RC1,B-MCP,1,SQL 실행,1,silver.build · silver.test_run,47,0,168,
+L5-P0-QA-RVREL42RC1,B-MCP,2,SQL 실행,1,silver.build · silver.patch_change,2,0,141,
+L5-P0-QA-RVREL42RC1,B-MCP,3,SQL 실행,1,event.bot_path_event · silver.drop_entry · silver.test_case,83,0,208,
+L5-P0-QA-RVREL42RC1,B-MCP,4,SQL 실행,1,silver.box_config_entry · silver.quest_requirement · silver.recipe · silver.recipe_line · silver.server_box_config,68,0,218,
+L5-P0-QA-RVREL42RC1,B-MCP,5,SQL 실행,1,silver.scenario_step,8,0,117,
+L5-P0-QA-RVREL42RC1,B-MCP,6,최종 답변,0,,,,132,오답

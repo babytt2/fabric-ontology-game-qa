@@ -1,0 +1,32 @@
+// Eventhouse 읽기 예시(서비스 미실행). 두 시각은 UTC, 시도 번호는 정수로 변환 가능한 값입니다.
+// p_scope: 승인된 재검증 (tc_id, item_id) 쌍에 같은 쌍의 증거 필요 여부를 표시한 배열입니다.
+// 예: [{"tc_id":"TC-043","item_id":"I-0085","requires_evidence":false}]
+// D07: p_build = B-5.2-rc2, p_at = p_known = 2026-10-26T09:00:00Z. 사후 감사 시 p_known만 넓힙니다.
+// 호출자는 판본, 권한, 입력 쌍과 조회의 완전성을 확인한 뒤 판정해야 합니다. 이 쿼리는 증거만 반환합니다.
+declare query_parameters(p_build:string, p_at:datetime, p_known:datetime, p_scope:dynamic);
+let Targets = print pairs = p_scope
+    | mv-expand pair = pairs
+    | project tc_id = tostring(pair.tc_id), item_id = tostring(pair.item_id),
+              requires_evidence = tobool(pair.requires_evidence)
+    | extend proof_key = iff(requires_evidence, item_id, "");
+let Latest = QaRun
+    | where build_id == p_build and executed_at <= p_at and recorded_at <= p_known
+    | extend attempt = tolong(attempt_no)
+    | sort by tc_id asc, attempt desc, executed_at desc, run_id desc
+    | extend rn = row_number(1, prev(tc_id) != tc_id)
+    | where rn == 1
+    | project tc_id, run_id, attempt, executed_at, run_recorded_at = recorded_at,
+              loaded_snapshot_ver, result;
+let Evidence = QaAcquisition
+    | where build_id == p_build and event_ts <= p_at and recorded_at <= p_known
+    | where isnotempty(run_id) and isnotempty(item_id)
+    | project run_id, proof_key = item_id, event_id, acquisition_mode, event_ts,
+              event_recorded_at = recorded_at;
+// 미실행도 남겨야 하므로 실행 이력이 아니라 재검증 목록에서 시작합니다.
+Targets
+| join kind=leftouter Latest on tc_id
+| join kind=leftouter Evidence on run_id, proof_key
+| project build_id = p_build, tc_id, item_id, requires_evidence, run_id, attempt,
+          executed_at, run_recorded_at, loaded_snapshot_ver, result,
+          event_id, acquisition_mode, event_ts, event_recorded_at
+| order by tc_id asc, item_id asc, event_id asc
