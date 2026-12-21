@@ -207,6 +207,55 @@ figure a { display: block; }
 img { display: block; width: 100%; height: auto; border-radius: 8px; outline: 1px solid var(--line); }
 figure a:hover img { outline: 2px solid var(--accent); }
 figcaption { margin-top: 12px; }
+.diagram { margin: 28px 0 18px; }
+.diagram .scroll { margin: 0; }
+.diagram svg { display: block; width: 100%; min-width: 660px; height: auto; }
+.diagram figcaption { margin-top: 10px; }
+.diagram figcaption a { display: inline; }
+.dg text { fill: var(--text); font-size: 13px; letter-spacing: -.01em; }
+.dg .h { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.dg .s { fill: var(--muted); font-size: 12px; }
+.dg .k { fill: var(--accent); font-size: 12.5px; font-weight: 700; }
+.dg .c { fill: #3d6a62; font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; letter-spacing: 0; }
+.dg .on { fill: white; }
+.dg .mid { text-anchor: middle; }
+.dg .end { text-anchor: end; }
+.dg .box { fill: white; stroke: #b5cbc7; stroke-width: 1.2; }
+.dg .soft { fill: var(--rail); stroke: var(--line); }
+.dg .pale { fill: var(--pale); stroke: #9cc9bf; stroke-width: 1.2; }
+.dg .solid { fill: var(--accent); }
+.dg .plan { fill: white; stroke: #7d9692; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.dg .err { fill: #fffafa; stroke: #d98b93; stroke-width: 1.4; stroke-dasharray: 6 4; }
+.dg .ln { fill: none; stroke: #5f8a83; stroke-width: 1.6; }
+.dg .ln-main { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.dg .ln-weak { fill: none; stroke: #8fa9a5; stroke-width: 2.2; stroke-dasharray: 7 5; }
+.dg .ln-late { fill: none; stroke: #c9923a; stroke-width: 2; stroke-dasharray: 5 4; }
+.dg .rule { fill: none; stroke: var(--line); }
+.dg .axis { fill: none; stroke: #b5cbc7; stroke-width: 1.2; }
+.dg .cut { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.dg .cut-2 { fill: none; stroke: #7d9692; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg .win { fill: var(--pale); }
+.dg .ok { fill: #e3f3ec; stroke: #8cc6ae; }
+.dg .hold { fill: #fff1da; stroke: #e2b56a; }
+.dg .stop { fill: #fdebed; stroke: #e5a1a8; }
+.dg .na { fill: #eef2f2; stroke: #b7c4c4; }
+.dg .ok-t { fill: #0a6b4f; font-weight: 700; }
+.dg .hold-t { fill: #7a4500; font-weight: 700; }
+.dg .stop-t { fill: #a4262c; font-weight: 700; }
+.dg .na-t { fill: #526a71; font-weight: 700; }
+.dg .chip { fill: white; stroke: #9cc9bf; }
+.dg .ghost { fill: white; stroke: #b9c7c5; stroke-dasharray: 3 3; }
+.dg .ghost-t { fill: #9aaeab; }
+.dg .b1 { fill: var(--accent); }
+.dg .b2 { fill: #4f9b8d; }
+.dg .b3 { fill: #a9d4cb; }
+.dg .bt { fill: white; font-size: 12px; font-weight: 600; }
+.dg .bt-d { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.dg .dot { fill: white; stroke: var(--accent); stroke-width: 2; }
+.dg .dot-x { fill: white; stroke: #8fa9a5; stroke-width: 2; }
+.dg .sq { fill: var(--accent); }
+.dg .sq-late { fill: #c9923a; }
+.dg .sq-x { fill: #8fa9a5; }
 .sources { padding-left: 1.35em; }
 .sources li { padding: 4px 0; }
 footer { padding: 24px 0 42px; border-top: 1px solid var(--line); }
@@ -295,6 +344,8 @@ footer { padding: 24px 0 42px; border-top: 1px solid var(--line); }
   .definitions > div { padding: 10pt; }
   .definitions dd, .sources, figcaption, .note { font-size: 10pt; }
   .matrix, .ledger, .changes, .mapping { min-width: 0; white-space: normal; }
+  .diagram { margin: 8pt 0; break-inside: avoid; }
+  .diagram svg { min-width: 0; }
   table th, table td, .matrix th, .matrix td, .ledger th, .ledger td, .metrics th, .metrics td { position: static; min-width: 0; white-space: normal; padding: 4pt; font-size: 9pt; }
   #inputs, #last-requests, #questions details:not(#DEMO-M01), #evidence .facts + h3 { break-before: page; }
   #questions details { border: 0; padding: 0; margin: 0; }

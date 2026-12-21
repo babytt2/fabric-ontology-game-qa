@@ -168,11 +168,58 @@
 
       <h3>판정 규칙</h3>
       <dl class="facts">
-        <div><dt>차단</dt><dd>테스트를 실행하지 않았거나, 데이터 판본이 다르거나, 미리 지급한 아이템으로 통과했다면 차단합니다.</dd></div>
+        <div><dt>차단</dt><dd>테스트를 실행하지 않았거나, 실행이 실패했거나, 데이터 판본이 다르면 차단합니다. 미리 지급한 아이템으로 통과했거나 같은 실행의 획득이 실패로 기록된 경우도 차단합니다.</dd></div>
         <div><dt>보류</dt><dd>올바른 판본으로 통과했지만 필요한 획득 기록이 아직 없다면 보류합니다. 차단과 보류가 함께 있으면 차단이 우선이며 두 목록을 모두 남깁니다.</dd></div>
         <div><dt>판정 미완료</dt><dd>조회 실패나 권한 거절은 보류가 아니라 판정 미완료입니다. ‘증거가 필요 없다’로 처리하지 않습니다.</dd></div>
         <div><dt>시점</dt><dd>회의 판단에는 회의 시각까지 발생하고 기록된 사실만 씁니다. 사후 감사는 발생 시각을 회의 시각으로 고정하고 기록 범위만 넓힙니다.</dd></div>
       </dl>
+      <figure class="diagram" id="fig-judge">
+        <div class="scroll" role="region" aria-label="판정 순서 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 580" role="img" aria-labelledby="fig-judge-t fig-judge-d">
+            <title id="fig-judge-t">테스트별 판정과 빌드 판정의 순서</title>
+            <desc id="fig-judge-d">정의를 읽어 승인한 판본인지 확인하고, SQL 2회로 재검증 목록과 증거 목록을, KQL 1회로 최신 실행과 같은 실행의 획득 기록을 조회합니다. 재검증 목록의 테스트마다 최신 실행이 없으면 차단, 실패했거나 데이터 판본이 다르면 차단, 획득 증거가 필요 없으면 인정합니다. 증거가 필요하면 같은 실행에서 신규 획득한 경우 인정, 사전 보유나 획득 실패면 차단, 기록이 없으면 보류합니다. 빌드는 차단이 1건 이상이면 차단, 그 외 보류가 1건 이상이면 보류, 모두 인정이면 통과입니다.</desc>
+            <defs><marker id="ar-judge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <rect class="soft" x="10" y="150" width="840" height="342" rx="12"/>
+            <path class="ln" d="M272 43H297" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M561 43H586" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M95 74V88" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M765 74V88" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M640 74V148" marker-end="url(#ar-judge)"/>
+            <g class="n"><rect class="pale" x="10" y="12" width="262" height="62" rx="10"/><text class="h" x="26" y="38">① 정의 읽기</text><text class="s" x="26" y="58">규칙별 참조 관계와 원본 열·키</text></g>
+            <g class="n"><rect class="box" x="299" y="12" width="262" height="62" rx="10"/><text class="h" x="315" y="38">② 범위 조회 · SQL 2회</text><text class="s" x="315" y="58">재검증 목록과 증거 목록</text></g>
+            <g class="n"><rect class="box" x="588" y="12" width="262" height="62" rx="10"/><text class="h" x="604" y="38">③ 기록 조회 · KQL 1회</text><text class="s" x="604" y="58">최신 실행과 같은 실행의 획득 기록</text></g>
+            <g class="n"><rect class="na" x="10" y="90" width="170" height="44" rx="8"/><text class="na-t mid" x="95" y="108">판정 중지</text><text class="s mid" x="95" y="126">승인 판본과 다를 때</text></g>
+            <g class="n"><rect class="na" x="680" y="90" width="170" height="44" rx="8"/><text class="na-t mid" x="765" y="108">판정 미완료</text><text class="s mid" x="765" y="126">조회 실패·권한 거절</text></g>
+            <text class="h" x="26" y="176">④ 재검증 목록의 테스트마다</text>
+            <text class="s" x="234" y="176">실행하지 않은 테스트도 남도록 재검증 목록에서 시작합니다</text>
+            <path class="ln" d="M250 236V254" marker-end="url(#ar-judge)"/><text class="k" x="258" y="250">예</text>
+            <path class="ln" d="M250 302V320" marker-end="url(#ar-judge)"/><text class="k" x="258" y="316">예</text>
+            <path class="ln" d="M250 368V386" marker-end="url(#ar-judge)"/><text class="k" x="258" y="382">예</text>
+            <path class="ln" d="M470 213H558" marker-end="url(#ar-judge)"/><text class="k mid" x="514" y="206">아니오</text>
+            <path class="ln" d="M470 279H558" marker-end="url(#ar-judge)"/><text class="k mid" x="514" y="272">아니오</text>
+            <path class="ln" d="M470 345H558" marker-end="url(#ar-judge)"/><text class="k mid" x="514" y="338">아니오</text>
+            <path class="ln" d="M470 411H515V394H558" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M515 411V428H558" marker-end="url(#ar-judge)"/>
+            <path class="ln" d="M515 411V462H558" marker-end="url(#ar-judge)"/>
+            <g class="n"><rect class="box" x="30" y="190" width="440" height="46" rx="8"/><text class="h" x="46" y="210">최신 실행이 있나요?</text><text class="s" x="46" y="228">회의 시각까지 발생하고 기록 상한까지 기록된 마지막 시도</text></g>
+            <g class="n"><rect class="box" x="30" y="256" width="440" height="46" rx="8"/><text class="h" x="46" y="276">실행 결과가 PASS이고 데이터 판본이 맞나요?</text><text class="s" x="46" y="294">빌드가 요구한 판본으로 실행했는지</text></g>
+            <g class="n"><rect class="box" x="30" y="322" width="440" height="46" rx="8"/><text class="h" x="46" y="342">획득 증거가 필요한 테스트인가요?</text><text class="s" x="46" y="360">증거 목록에 있는지 · 전투 테스트는 필요 없음</text></g>
+            <g class="n"><rect class="box" x="30" y="388" width="440" height="46" rx="8"/><text class="h" x="46" y="408">같은 실행에서 필수 아이템을 어떻게 얻었나요?</text><text class="s" x="46" y="426">같은 실행 ID와 아이템의 획득 기록</text></g>
+            <g class="n"><rect class="stop" x="560" y="193" width="270" height="40" rx="8"/><text class="stop-t mid" x="695" y="218">차단 · 실행 필요</text></g>
+            <g class="n"><rect class="stop" x="560" y="259" width="270" height="40" rx="8"/><text class="stop-t mid" x="695" y="284">차단 · 실패 또는 판본 불일치</text></g>
+            <g class="n"><rect class="ok" x="560" y="325" width="270" height="40" rx="8"/><text class="ok-t mid" x="695" y="350">인정 · 실행 통과로 충분</text></g>
+            <g class="n"><rect class="ok" x="560" y="380" width="270" height="28" rx="8"/><text class="ok-t mid" x="695" y="399">신규 획득 → 인정</text></g>
+            <g class="n"><rect class="stop" x="560" y="414" width="270" height="28" rx="8"/><text class="stop-t mid" x="695" y="433">사전 보유·획득 실패 → 차단</text></g>
+            <g class="n"><rect class="hold" x="560" y="448" width="270" height="28" rx="8"/><text class="hold-t mid" x="695" y="467">기록 없음 → 보류</text></g>
+            <path class="ln" d="M430 492V506" marker-end="url(#ar-judge)"/>
+            <g class="n"><rect class="pale" x="10" y="508" width="840" height="60" rx="10"/><text class="h" x="26" y="534">⑤ 빌드 판정</text><text class="s" x="26" y="553">목록과 사유 ID 기록</text>
+              <rect class="stop" x="160" y="522" width="160" height="32" rx="16"/><text class="stop-t mid" x="240" y="543">차단 1건 이상 → 차단</text>
+              <rect class="hold" x="332" y="522" width="180" height="32" rx="16"/><text class="hold-t mid" x="422" y="543">그 외 보류 1건 이상 → 보류</text>
+              <rect class="ok" x="524" y="522" width="140" height="32" rx="16"/><text class="ok-t mid" x="594" y="543">모두 인정 → 통과</text></g>
+          </svg>
+        </div>
+        <figcaption>판정 순서입니다. ①은 Ontology가 제공하는 기준이고, ②~⑤는 직접 구현한 판정 코드가 실행합니다. 필수 아이템이 여러 개면 모두 신규 획득이어야 인정하고, 하나라도 사전 보유나 획득 실패로 기록되면 차단합니다.</figcaption>
+      </figure>
       <p class="note">이 보고서에서 ‘통과’는 드롭 관련 점검에 차단·보류 사유가 없다는 뜻입니다. 결함, 확률 공시, 예외 승인까지 포함한 전체 출시 승인과는 구분합니다.</p>
 
       <h3 id="rule-examples">규칙 적용 예 · 새 퀘스트 테스트 TC-049</h3>
@@ -199,7 +246,45 @@
       <p class="kicker">03 &nbsp; / &nbsp; Fabric 구성과 판정 흐름</p>
       <h2 id="method-heading">기준은 Ontology에, 게임 데이터와 QA 기록은 Lakehouse와 Eventhouse에 둡니다</h2>
       <p>Ontology는 게임 로그를 다시 쌓는 저장소가 아닙니다. 원본 데이터는 그대로 두고, 그 데이터를 어떤 업무 객체로 읽고 어떤 관계를 따라 무엇을 확인할지를 정의합니다. QA와 출시 도구는 판정할 때마다 이 정의를 읽어 조회 범위를 정합니다.</p>
-      <div class="chain">Ontology 정의 읽기 (REST · MCP) → 재검증·증거 목록 조회 (Lakehouse SQL 2회) → 최신 실행·획득 기록 조회 (Eventhouse KQL 1회) → 판정 함수 → 사유 ID와 근거 → 출시 책임자 승인</div>
+      <figure class="diagram" id="fig-flow">
+        <div class="scroll" role="region" aria-label="Fabric 판정 흐름 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 300" role="img" aria-labelledby="fig-flow-t fig-flow-d">
+            <title id="fig-flow-t">Fabric에서 판정 한 번의 흐름과 구간별 시간</title>
+            <desc id="fig-flow-d">① Ontology에서 REST와 MCP로 정의를 읽고, ② Lakehouse에 SQL 2회로 재검증 목록과 증거 목록을 조회하고, ③ Eventhouse에 KQL 1회로 최신 실행과 같은 실행의 획득 기록을 조회한 뒤, ④ 판정 함수가 통과·보류·차단과 사유 ID를 계산합니다. ⑤ 출시 책임자 승인은 권장 구성이며 측정하지 않았습니다. 정상 48건의 구간별 중앙값은 Ontology 경로가 정의 읽기 4.88초, SQL 0.98초, KQL 0.93초이고 전체 6.84초입니다. 공통 관계표 경로는 0.86초, 0.97초, 0.97초이고 전체 2.86초입니다.</desc>
+            <defs><marker id="ar-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <path class="ln" d="M158 57H181" marker-end="url(#ar-flow)"/>
+            <path class="ln" d="M331 57H354" marker-end="url(#ar-flow)"/>
+            <path class="ln" d="M504 57H527" marker-end="url(#ar-flow)"/>
+            <path class="ln" d="M677 57H700" marker-end="url(#ar-flow)"/>
+            <g class="n"><rect class="pale" x="10" y="14" width="148" height="86" rx="10"/><text class="k mid" x="84" y="40">① 정의 읽기</text><text class="h mid" x="84" y="64">Ontology</text><text class="s mid" x="84" y="84">REST · MCP</text></g>
+            <g class="n"><rect class="box" x="183" y="14" width="148" height="86" rx="10"/><text class="k mid" x="257" y="40">② 범위 조회</text><text class="h mid" x="257" y="64">Lakehouse</text><text class="s mid" x="257" y="84">SQL 2회</text></g>
+            <g class="n"><rect class="box" x="356" y="14" width="148" height="86" rx="10"/><text class="k mid" x="430" y="40">③ 기록 조회</text><text class="h mid" x="430" y="64">Eventhouse</text><text class="s mid" x="430" y="84">KQL 1회</text></g>
+            <g class="n"><rect class="box" x="529" y="14" width="148" height="86" rx="10"/><text class="k mid" x="603" y="40">④ 판정</text><text class="h mid" x="603" y="64">판정 함수</text><text class="s mid" x="603" y="84">직접 구현</text></g>
+            <g class="n"><rect class="plan" x="702" y="14" width="148" height="86" rx="10"/><text class="k mid" x="776" y="40">⑤ 승인</text><text class="h mid" x="776" y="64">출시 책임자</text><text class="s mid" x="776" y="84">권장 구성 · 미측정</text></g>
+            <text class="s mid" x="84" y="122">규칙별 참조 관계</text><text class="s mid" x="84" y="139">원본 열과 키</text>
+            <text class="s mid" x="257" y="122">재검증 목록</text><text class="s mid" x="257" y="139">증거 목록</text>
+            <text class="s mid" x="430" y="122">최신 실행</text><text class="s mid" x="430" y="139">같은 실행의 획득 기록</text>
+            <text class="s mid" x="603" y="122">통과 · 보류 · 차단</text><text class="s mid" x="603" y="139">사유 ID와 근거 ID</text>
+            <text class="s mid" x="776" y="122">AI는 근거를 설명</text><text class="s mid" x="776" y="139">최종 승인은 담당자</text>
+            <path class="rule" d="M10 160H850"/>
+            <text class="h" x="10" y="188">구간별 시간</text><text class="s" x="96" y="188">중앙값 · 정상 판정 48건</text>
+            <text class="h" x="10" y="222">Ontology</text>
+            <rect class="b1" x="150" y="204" width="429.4" height="26"/><text class="bt" x="160" y="222">정의 읽기 4.88초</text>
+            <rect class="b2" x="579.4" y="204" width="86.2" height="26"/><text class="bt" x="587" y="222">0.98초</text>
+            <rect class="b3" x="665.6" y="204" width="81.8" height="26"/><text class="bt-d" x="673" y="222">0.93초</text>
+            <text class="k" x="757" y="222">전체 6.84초</text>
+            <text class="h" x="10" y="258">공통 관계표</text>
+            <rect class="b1" x="150" y="240" width="75.7" height="26"/><text class="bt" x="158" y="258">0.86초</text>
+            <rect class="b2" x="225.7" y="240" width="85.4" height="26"/><text class="bt" x="233" y="258">0.97초</text>
+            <rect class="b3" x="311.1" y="240" width="85.4" height="26"/><text class="bt-d" x="319" y="258">0.97초</text>
+            <text class="k" x="406" y="258">전체 2.86초</text>
+            <rect class="b1" x="150" y="282" width="12" height="12"/><text class="s" x="168" y="293">정의 읽기</text>
+            <rect class="b2" x="250" y="282" width="12" height="12"/><text class="s" x="268" y="293">Lakehouse SQL 2회</text>
+            <rect class="b3" x="410" y="282" width="12" height="12"/><text class="s" x="428" y="293">Eventhouse KQL 1회</text>
+          </svg>
+        </div>
+        <figcaption>판정 한 번의 흐름입니다. ①의 기준은 Fabric IQ Ontology에서 읽고(비교 경로는 같은 내용의 공통 관계표 JSON), ②~④는 직접 구현한 코드가 실행합니다. ⑤는 권장 구성이며 측정하지 않았습니다. 구간 시간은 구간별 중앙값이라 더한 값이 전체 중앙값과 같지 않습니다. 원본 수치는 <a href="#eventhouse-flow">04절</a>의 표에 있습니다.</figcaption>
+      </figure>
       <div class="scroll" role="region" aria-label="구성 요소별 데이터와 역할" tabindex="0">
         <table class="mapping">
           <thead><tr><th scope="col">구성 요소</th><th scope="col">담은 데이터와 정의</th><th scope="col">역할</th></tr></thead>
@@ -230,6 +315,35 @@
 
       <h3>규칙이 참조하는 관계</h3>
       <p>변경된 드롭에서 테스트까지 이어지는 관계 8개를 원본 키에 연결하고 두 규칙에 나눠 등록했습니다. 증거 규칙은 전투 경로의 두 관계를 참조하지 않습니다.</p>
+      <figure class="diagram" id="fig-paths">
+        <div class="scroll" role="region" aria-label="관계 경로와 규칙 참조 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 336" role="img" aria-labelledby="fig-paths-t fig-paths-d">
+            <title id="fig-paths-t">변경에서 테스트까지의 관계와 두 규칙의 참조</title>
+            <desc id="fig-paths-d">패치 변경에서 드롭으로 이어지고, 드롭에서 몬스터를 거쳐 전투 테스트로, 드롭에서 아이템을 거쳐 아이템 획득 테스트로, 아이템에서 퀘스트 요구 조건과 퀘스트를 거쳐 퀘스트 테스트로 이어지는 관계 8개입니다. 재검증 규칙은 8개를 모두 참조하고, 증거 규칙은 전투 경로의 관계 2개를 뺀 6개를 참조합니다.</desc>
+            <text class="s" x="10" y="24">패치 변경에서 테스트 쪽으로 따라갑니다 →</text>
+            <path class="ln-main" d="M130 156H180"/>
+            <path class="ln-weak" d="M230 133V53H340"/>
+            <path class="ln-weak" d="M460 53H700"/>
+            <path class="ln-main" d="M280 156H340"/>
+            <path class="ln-main" d="M460 156H700"/>
+            <path class="ln-main" d="M400 179V236"/>
+            <path class="ln-main" d="M500 259H550"/>
+            <path class="ln-main" d="M650 259H700"/>
+            <g class="n"><rect class="pale" x="10" y="133" width="120" height="46" rx="10"/><text class="h mid" x="70" y="153">패치 변경</text><text class="c mid" x="70" y="170">PatchChange</text></g>
+            <g class="n"><rect class="box" x="180" y="133" width="100" height="46" rx="10"/><text class="h mid" x="230" y="153">드롭</text><text class="c mid" x="230" y="170">DropEntry</text></g>
+            <g class="n"><rect class="box" x="340" y="30" width="120" height="46" rx="10"/><text class="h mid" x="400" y="50">몬스터</text><text class="c mid" x="400" y="67">Monster</text></g>
+            <g class="n"><rect class="box" x="340" y="133" width="120" height="46" rx="10"/><text class="h mid" x="400" y="153">아이템</text><text class="c mid" x="400" y="170">Item</text></g>
+            <g class="n"><rect class="box" x="330" y="236" width="170" height="46" rx="10"/><text class="h mid" x="415" y="256">퀘스트 요구 조건</text><text class="c mid" x="415" y="273">QuestRequirement</text></g>
+            <g class="n"><rect class="box" x="550" y="236" width="100" height="46" rx="10"/><text class="h mid" x="600" y="256">퀘스트</text><text class="c mid" x="600" y="273">Quest</text></g>
+            <g class="n"><rect class="box" x="700" y="30" width="150" height="46" rx="10"/><text class="h mid" x="775" y="50">전투 테스트</text><text class="s mid" x="775" y="67">다시 실행 · 증거 불필요</text></g>
+            <g class="n"><rect class="box" x="700" y="133" width="150" height="46" rx="10"/><text class="h mid" x="775" y="153">아이템 획득 테스트</text><text class="s mid" x="775" y="170">다시 실행 · 획득 증거</text></g>
+            <g class="n"><rect class="box" x="700" y="236" width="150" height="46" rx="10"/><text class="h mid" x="775" y="256">퀘스트 테스트</text><text class="s mid" x="775" y="273">다시 실행 · 획득 증거</text></g>
+            <path class="ln-main" d="M10 318H50"/><text class="s" x="58" y="322">재검증·증거 규칙이 모두 참조 · 관계 6개</text>
+            <path class="ln-weak" d="M330 318H370"/><text class="s" x="378" y="322">재검증 규칙만 참조 · 전투 경로의 관계 2개</text>
+          </svg>
+        </div>
+        <figcaption>선 하나가 아래 표의 Ontology 관계 하나입니다. 세 테스트는 모두 TestCase이며 연결된 경로가 다릅니다. 판정 코드는 규칙이 참조하는 관계로 경로 전체가 이어질 때만 그 경로를 조회합니다. 관계가 정의돼 있어도 규칙이 참조하지 않으면 그 경로는 쓰지 않습니다.</figcaption>
+      </figure>
       <div class="scroll" role="region" aria-label="재검증 규칙과 증거 규칙이 참조하는 관계" tabindex="0">
         <table class="mapping">
           <thead><tr><th scope="col">연결</th><th scope="col">Ontology 관계</th><th scope="col">재검증 규칙</th><th scope="col">증거 규칙</th></tr></thead>
@@ -299,6 +413,29 @@
       </dl>
 
       <h3>원본 정정이 판정에 반영되기까지</h3>
+      <figure class="diagram" id="fig-sql-sync">
+        <div class="scroll" role="region" aria-label="원본 정정 반영 과정 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 140" role="img" aria-labelledby="fig-sql-sync-t fig-sql-sync-d">
+            <title id="fig-sql-sync-t">원본 정정이 판정에 반영되는 과정</title>
+            <desc id="fig-sql-sync-d">Spark로 원본 값을 바꾸면 Delta 커밋 확인까지 중앙값 11.9초, 그 뒤 SQL 분석 엔드포인트에서 새 값을 확인하기까지 중앙값 22.4초가 걸렸습니다. 요청부터 SQL에서 새 값을 확인하기까지는 중앙값 35.1초, p95 41.6초입니다. 다음 판정은 정의를 다시 게시하지 않고 새 값을 읽습니다.</desc>
+            <defs><marker id="ar-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <path class="ln" d="M190 39H228" marker-end="url(#ar-sync)"/>
+            <path class="ln" d="M410 39H448" marker-end="url(#ar-sync)"/>
+            <path class="ln" d="M630 39H668" marker-end="url(#ar-sync)"/>
+            <g class="n"><rect class="box" x="10" y="14" width="180" height="50" rx="10"/><text class="h mid" x="100" y="35">수정 요청</text><text class="s mid" x="100" y="53">Spark로 원본 값 변경</text></g>
+            <g class="n"><rect class="box" x="230" y="14" width="180" height="50" rx="10"/><text class="h mid" x="320" y="35">Delta 커밋 확인</text><text class="s mid" x="320" y="53">Lakehouse 표</text></g>
+            <g class="n"><rect class="box" x="450" y="14" width="180" height="50" rx="10"/><text class="h mid" x="540" y="35">SQL에서 새 값 확인</text><text class="s mid" x="540" y="53">SQL 분석 엔드포인트</text></g>
+            <g class="n"><rect class="pale" x="670" y="14" width="180" height="50" rx="10"/><text class="h mid" x="760" y="35">다음 판정</text><text class="s mid" x="760" y="53">정의는 다시 쓰지 않음</text></g>
+            <text class="k mid" x="210" y="82">11.9초</text>
+            <text class="k mid" x="430" y="82">22.4초</text>
+            <path class="ln" d="M10 92V100H630V92"/>
+            <text class="s mid" x="320" y="122">요청 → SQL에서 새 값 확인 · 중앙값 35.1초 · p95 41.6초 · 14회</text>
+            <g class="n"><rect class="ok" x="680" y="88" width="160" height="26" rx="13"/><text class="ok-t mid" x="760" y="106">정의 재게시 0회</text></g>
+            <text class="s mid" x="760" y="132">SQL 강제 동기화 0회</text>
+          </svg>
+        </div>
+        <figcaption>원본 정정이 판정에 반영되는 과정입니다. 구간 시간은 14회의 구간별 중앙값이라 더한 값이 전체 중앙값과 같지 않습니다. 정의가 원본 열을 가리키므로 SQL이 새 값을 읽으면 다음 판정에 바로 반영됩니다.</figcaption>
+      </figure>
       <div class="scroll" role="region" aria-label="원본 정정과 늦은 기록의 반영 시간" tabindex="0">
         <table class="mapping">
           <thead><tr><th scope="col">구간</th><th scope="col">중앙값</th><th scope="col">p95</th><th scope="col">표본</th></tr></thead>
@@ -313,6 +450,40 @@
       <p>14번의 정정·복원 동안 Ontology 정의와 공통 관계표는 한 번도 다시 쓰지 않았습니다. 정의가 원본 열에 연결돼 있으므로 SQL이 새 값을 읽으면 바로 판정에 반영됩니다. SQL 엔드포인트의 메타데이터를 강제로 동기화할 필요도 없었습니다. 늦은 기록 적재는 1회만 측정했으므로 일반적인 수집 지연으로 볼 수 없습니다.</p>
 
       <h3 id="late-record">늦게 도착한 기록과 18시 판단</h3>
+      <figure class="diagram" id="fig-late">
+        <div class="scroll" role="region" aria-label="발생 시각과 기록 시각 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 350" role="img" aria-labelledby="fig-late-t fig-late-d">
+            <title id="fig-late-t">발생 시각과 기록 시각으로 나눈 회의 판단과 사후 감사</title>
+            <desc id="fig-late-d">새 퀘스트 테스트는 17시에 실행해 17시 5분에 기록됐고 통과했습니다. 같은 실행의 원석 신규 획득은 17시에 발생했지만 21시에 기록됐습니다. 재시도 실행은 22시에 발생해 실패했습니다. 18시 회의는 발생과 기록이 모두 18시 이전인 사실만 써서 획득 기록이 없어 보류합니다. 기록이 도착한 뒤 같은 18시 기준으로 다시 판정해도 보류입니다. 사후 감사는 발생 상한을 18시로 두고 기록 상한만 12월 1일 0시로 넓혀 획득 기록을 인정해 통과하고, 22시 실패 실행은 발생이 늦어 제외합니다.</desc>
+            <rect class="win" x="200" y="56" width="135" height="160"/>
+            <path class="axis" d="M200 44H748M770 44H830M245 40V48M335 40V48M425 40V48M515 40V48M605 40V48M695 40V48M815 40V48"/>
+            <text class="s mid" x="759" y="48">≈</text>
+            <text class="s mid" x="245" y="32">17:00</text>
+            <text class="k mid" x="335" y="32">18:00 회의</text>
+            <text class="s mid" x="425" y="32">19:00</text>
+            <text class="s mid" x="515" y="32">20:00</text>
+            <text class="s mid" x="605" y="32">21:00</text>
+            <text class="s mid" x="695" y="32">22:00</text>
+            <text class="s mid" x="815" y="32">12/1 0:00</text>
+            <circle class="dot" cx="16" cy="26" r="5"/><text class="s" x="26" y="30">발생</text>
+            <rect class="sq" x="66" y="21" width="10" height="10"/><text class="s" x="82" y="30">기록</text>
+            <path class="cut" d="M335 40V220"/>
+            <path class="cut-2" d="M815 40V220"/>
+            <text class="h" x="10" y="82">테스트 실행 · 통과</text><text class="s" x="10" y="99">17:00 발생 · 17:05 기록</text>
+            <circle class="dot" cx="245" cy="84" r="5.5"/><rect class="sq" x="248" y="79" width="10" height="10"/>
+            <text class="h" x="10" y="136">원석 신규 획득</text><text class="s" x="10" y="153">17:00 발생 · 21:00 기록</text>
+            <path class="ln-late" d="M251 138H598"/>
+            <circle class="dot" cx="245" cy="138" r="5.5"/><rect class="sq-late" x="600" y="133" width="10" height="10"/>
+            <text class="s mid" x="467" y="129">기록이 회의 뒤 21:00에 도착</text>
+            <text class="h" x="10" y="190">재시도 실행 · 실패</text><text class="s" x="10" y="207">22:00 발생 · 22:05 기록</text>
+            <circle class="dot-x" cx="695" cy="192" r="5.5"/><rect class="sq-x" x="698" y="187" width="10" height="10"/>
+            <g class="n"><rect class="soft" x="10" y="234" width="840" height="32" rx="8"/><text class="h" x="24" y="255">18:00 회의</text><text x="150" y="255">발생·기록 모두 18:00까지 → 통과한 실행은 보이지만 획득 기록은 없음</text><rect class="hold" x="772" y="240" width="64" height="20" rx="10"/><text class="hold-t mid" x="804" y="255">보류</text></g>
+            <g class="n"><rect class="soft" x="10" y="273" width="840" height="32" rx="8"/><text class="h" x="24" y="294">회의 재현</text><text x="150" y="294">기록 도착 뒤 같은 18:00 기준으로 다시 판정 → 늦게 온 기록은 쓰지 않음</text><rect class="hold" x="772" y="279" width="64" height="20" rx="10"/><text class="hold-t mid" x="804" y="294">보류</text></g>
+            <g class="n"><rect class="soft" x="10" y="312" width="840" height="32" rx="8"/><text class="h" x="24" y="333">사후 감사</text><text x="150" y="333">발생은 18:00까지, 기록은 12/1 0:00까지 → 획득 기록 인정 · 22:00 실패 실행 제외</text><rect class="ok" x="772" y="318" width="64" height="20" rx="10"/><text class="ok-t mid" x="804" y="333">통과</text></g>
+          </svg>
+        </div>
+        <figcaption>○는 발생 시각, ■는 Eventhouse에 기록된 시각입니다. 회의 판단은 발생과 기록이 모두 회의 시각 이전인 사실만 쓰고, 사후 감사는 발생 상한을 회의 시각에 고정한 채 기록 상한만 넓힙니다. 두 시각을 모두 열로 남겨 조회 조건에 넣었습니다.</figcaption>
+      </figure>
       <dl class="facts">
         <div><dt>18시 회의</dt><dd>TC-049의 획득 기록이 아직 없어 <strong>보류</strong>합니다.</dd></div>
         <div><dt>21시 기록 도착</dt><dd>17시에 발생한 획득 기록이 Eventhouse로 들어옵니다. 적재 명령이 끝나고 1.0초 만에 조회됐습니다.</dd></div>
@@ -328,6 +499,58 @@
       <h2 id="decision-heading">같은 실행 기록에서 관계 3개만 빠져도 출시 판정이 틀립니다</h2>
       <h3 id="definition-trial">원본은 그대로 두고 기준만 바꿨습니다</h3>
       <p>새 퀘스트 Q-026의 요구 조건 행에는 기획서의 물약(I-0026)과 출시 승인본의 원석(I-0085)이 두 열에 함께 들어 있습니다. 이번 패치로 드롭 확률이 바뀐 것은 원석뿐입니다. 원본 데이터는 그대로 두고, Ontology 정의에서 어느 열을 읽을지와 증거 규칙이 참조할 관계만 한 단계씩 바꿨습니다. 아래 번호는 테스트 ID입니다(041은 TC-041).</p>
+      <figure class="diagram" id="fig-stages">
+        <div class="scroll" role="region" aria-label="기준 변경 다섯 단계 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 272" role="img" aria-labelledby="fig-stages-t fig-stages-d">
+            <title id="fig-stages-t">기준만 바꾼 다섯 단계의 증거 확인 대상과 18시 판정</title>
+            <desc id="fig-stages-d">① 기획 열 기준에서는 다시 실행 3건, 증거 확인 041·042, 통과입니다. ② 승인 열로 원본 열 연결을 바꾸면 다시 실행 4건, 증거 확인 041·042·049, 보류입니다. ③ 의도적 오류로 증거 규칙에서 퀘스트 관계 3개를 빼면 다시 실행은 4건 그대로지만 증거 확인은 042만 남아 잘못 통과합니다. ④ 관계를 복원하면 다시 보류, ⑤ 기획 열로 복원하면 다시 통과입니다. 정의 갱신 요청이 끝난 뒤 REST는 0.79~1.10초, MCP는 ③ 4.65초, ④ 5.27초 만에 새 정의를 반환했습니다.</desc>
+            <defs><marker id="ar-stages" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <path class="ln" d="M162 118H180" marker-end="url(#ar-stages)"/>
+            <path class="ln" d="M334 118H352" marker-end="url(#ar-stages)"/>
+            <path class="ln" d="M506 118H524" marker-end="url(#ar-stages)"/>
+            <path class="ln" d="M678 118H696" marker-end="url(#ar-stages)"/>
+            <g class="n"><rect class="box" x="10" y="10" width="152" height="212" rx="10"/>
+              <text class="h" x="22" y="36">① 기획 열 기준</text><text class="s" x="22" y="56">현재 정의</text><text class="c" x="22" y="74">item_id</text>
+              <path class="rule" d="M22 86H150"/><text class="s" x="22" y="106">다시 실행 3건</text><text class="s" x="22" y="126">증거 확인</text>
+              <rect class="chip" x="22" y="134" width="40" height="22" rx="6"/><text class="c mid" x="42" y="149">041</text>
+              <rect class="chip" x="68" y="134" width="40" height="22" rx="6"/><text class="c mid" x="88" y="149">042</text>
+              <text class="s" x="22" y="180">18시 드롭 점검</text><rect class="ok" x="22" y="188" width="128" height="26" rx="13"/><text class="ok-t mid" x="86" y="206">통과</text></g>
+            <g class="n"><rect class="box" x="182" y="10" width="152" height="212" rx="10"/>
+              <text class="h" x="194" y="36">② 승인 열로 변경</text><text class="s" x="194" y="56">원본 열 연결 변경</text><text class="c" x="194" y="74">approved_item_id</text>
+              <path class="rule" d="M194 86H322"/><text class="s" x="194" y="106">다시 실행 4건</text><text class="s" x="194" y="126">증거 확인</text>
+              <rect class="chip" x="194" y="134" width="40" height="22" rx="6"/><text class="c mid" x="214" y="149">041</text>
+              <rect class="chip" x="240" y="134" width="40" height="22" rx="6"/><text class="c mid" x="260" y="149">042</text>
+              <rect class="chip" x="286" y="134" width="40" height="22" rx="6"/><text class="c mid" x="306" y="149">049</text>
+              <text class="s" x="194" y="180">18시 드롭 점검</text><rect class="hold" x="194" y="188" width="128" height="26" rx="13"/><text class="hold-t mid" x="258" y="206">보류</text></g>
+            <g class="n"><rect class="err" x="354" y="10" width="152" height="212" rx="10"/>
+              <text class="h" x="366" y="36">③ 증거 관계 누락</text><text class="s" x="366" y="56">의도적 오류 · 규칙 참조</text><text class="s" x="366" y="74">퀘스트 관계 3개 제외</text>
+              <path class="rule" d="M366 86H494"/><text class="s" x="366" y="106">다시 실행 4건</text><text class="s" x="366" y="126">증거 확인</text>
+              <rect class="ghost" x="366" y="134" width="40" height="22" rx="6"/><text class="c mid ghost-t" x="386" y="149">041</text>
+              <rect class="chip" x="412" y="134" width="40" height="22" rx="6"/><text class="c mid" x="432" y="149">042</text>
+              <rect class="ghost" x="458" y="134" width="40" height="22" rx="6"/><text class="c mid ghost-t" x="478" y="149">049</text>
+              <text class="s" x="366" y="180">18시 드롭 점검</text><rect class="stop" x="366" y="188" width="128" height="26" rx="13"/><text class="stop-t mid" x="430" y="206">잘못 통과</text></g>
+            <g class="n"><rect class="box" x="526" y="10" width="152" height="212" rx="10"/>
+              <text class="h" x="538" y="36">④ 관계 복원</text><text class="s" x="538" y="56">규칙 참조 복원</text><text class="s" x="538" y="74">퀘스트 관계 3개 참조</text>
+              <path class="rule" d="M538 86H666"/><text class="s" x="538" y="106">다시 실행 4건</text><text class="s" x="538" y="126">증거 확인</text>
+              <rect class="chip" x="538" y="134" width="40" height="22" rx="6"/><text class="c mid" x="558" y="149">041</text>
+              <rect class="chip" x="584" y="134" width="40" height="22" rx="6"/><text class="c mid" x="604" y="149">042</text>
+              <rect class="chip" x="630" y="134" width="40" height="22" rx="6"/><text class="c mid" x="650" y="149">049</text>
+              <text class="s" x="538" y="180">18시 드롭 점검</text><rect class="hold" x="538" y="188" width="128" height="26" rx="13"/><text class="hold-t mid" x="602" y="206">보류</text></g>
+            <g class="n"><rect class="box" x="698" y="10" width="152" height="212" rx="10"/>
+              <text class="h" x="710" y="36">⑤ 기획 열로 복원</text><text class="s" x="710" y="56">원본 열 연결 복원</text><text class="c" x="710" y="74">item_id</text>
+              <path class="rule" d="M710 86H838"/><text class="s" x="710" y="106">다시 실행 3건</text><text class="s" x="710" y="126">증거 확인</text>
+              <rect class="chip" x="710" y="134" width="40" height="22" rx="6"/><text class="c mid" x="730" y="149">041</text>
+              <rect class="chip" x="756" y="134" width="40" height="22" rx="6"/><text class="c mid" x="776" y="149">042</text>
+              <text class="s" x="710" y="180">18시 드롭 점검</text><rect class="ok" x="710" y="188" width="128" height="26" rx="13"/><text class="ok-t mid" x="774" y="206">통과</text></g>
+            <text class="s mid" x="86" y="244">정의 갱신 뒤 반영</text><text class="s mid" x="86" y="260">조회 호출 포함</text>
+            <text class="k mid" x="258" y="244">REST +0.79초</text>
+            <text class="k mid" x="430" y="244">REST +1.08초</text><text class="k mid" x="430" y="260">MCP +4.65초</text>
+            <text class="k mid" x="602" y="244">REST +1.10초</text><text class="k mid" x="602" y="260">MCP +5.27초</text>
+            <text class="k mid" x="774" y="244">REST +0.79초</text>
+          </svg>
+        </div>
+        <figcaption>원본 데이터와 판정 코드는 그대로 두고 Ontology 정의만 단계별로 바꿨습니다(대상 빌드 <code>B-5.2-rc2</code>). 칩의 숫자는 테스트 ID이며, ③의 점선 칩은 증거 확인 대상에서 빠진 테스트입니다. 다시 실행할 테스트 수는 ③에서도 바뀌지 않았습니다. 아래 시간은 정의 갱신 요청이 끝난 뒤 새 정의를 반환하기까지입니다. MCP는 3초 간격으로 확인했고, 규칙 참조가 바뀐 ③·④에서만 비교했습니다.</figcaption>
+      </figure>
       <div class="scroll" role="region" aria-label="기준 변경 단계별 목록과 판정" tabindex="0">
         <table class="mapping" id="quest-stages">
           <thead><tr><th scope="col">단계</th><th scope="col">재검증</th><th scope="col">증거 필요</th><th scope="col">18시 드롭 점검</th><th scope="col">판정 근거</th></tr></thead>
@@ -404,7 +627,44 @@
       <h2 id="graph-heading">관계를 별도 그래프에 복사하면 원본을 고칠 때마다 동기화가 필요합니다</h2>
       <p class="lead">원본에서 퀘스트의 필수 아이템을 바로잡았습니다. QA와 출시팀이 같은 판본을 보려면 원본 말고 어디를 더 갱신해야 할까요?</p>
       <p><a href="#graph-cases">04절의 일곱 가지 정정과 복원</a>을 네 가지 구성에서 같은 판정 함수로 실행했습니다. 실행·획득 이력은 어느 구성에서도 그래프로 복사하지 않았습니다.</p>
-      <div class="chain">변경 드롭 → 몬스터·아이템·관련 퀘스트 → 활성 테스트 → 재검증 목록과 증거 목록 → 각 실행의 기록 → 드롭 판정과 사유</div>
+      <figure class="diagram" id="fig-copy">
+        <div class="scroll" role="region" aria-label="원본 연결과 관계 사본 비교 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 300" role="img" aria-labelledby="fig-copy-t fig-copy-d">
+            <title id="fig-copy-t">원본을 정정할 때 원본 말고 더 써야 하는 곳</title>
+            <desc id="fig-copy-d">원본에 연결된 정의를 쓰는 구성은 원본 표의 값만 고치면 판정할 때마다 원본을 조회하므로 추가 쓰기가 0회입니다. 관계 사본 그래프는 원본을 고친 뒤 그래프 사본을 동기화해야 해서 14번 동기화하고 연결 24개를 교체했습니다. 네 구성 모두 같은 판정 함수가 재검증·증거 목록과 실행 기록으로 판정과 사유를 냈고, 정상 28건이 모두 맞았습니다. 판본을 확인하지 않고 이전 판본을 읽으면 그래프와 SQL 모두 정정 직후 5건을 잘못 통과시켰습니다.</desc>
+            <defs><marker id="ar-copy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <rect class="soft" x="10" y="10" width="640" height="122" rx="12"/>
+            <rect class="soft" x="10" y="150" width="640" height="140" rx="12"/>
+            <text class="h" x="26" y="36">원본에 연결된 정의</text>
+            <text class="s" x="172" y="36">Ontology · 공통 관계표 · 바뀌는 관계만 원본에서 읽는 그래프</text>
+            <path class="ln" d="M176 77H224" marker-end="url(#ar-copy)"/>
+            <path class="ln" d="M376 77H678" marker-end="url(#ar-copy)"/>
+            <text class="s mid" x="528" y="69">판정할 때마다 원본을 조회</text>
+            <g class="n"><rect class="box" x="26" y="52" width="150" height="50" rx="10"/><text class="h mid" x="101" y="73">원본 정정</text><text class="s mid" x="101" y="91">요구 아이템 값 수정</text></g>
+            <g class="n"><rect class="box" x="226" y="52" width="150" height="50" rx="10"/><text class="h mid" x="301" y="73">원본 표</text><text class="c mid" x="301" y="91">quest_requirement</text></g>
+            <g class="n"><rect class="ok" x="470" y="94" width="160" height="26" rx="13"/><text class="ok-t mid" x="550" y="112">추가 쓰기 0회</text></g>
+            <text class="h" x="26" y="176">관계 사본 그래프</text>
+            <text class="s" x="150" y="176">Neo4j에 관계 사본을 유지</text>
+            <path class="ln" d="M176 217H224" marker-end="url(#ar-copy)"/>
+            <path class="ln" d="M376 217H444" marker-end="url(#ar-copy)"/>
+            <path class="ln" d="M596 217H678" marker-end="url(#ar-copy)"/>
+            <text class="s mid" x="410" y="209">동기화</text>
+            <text class="s mid" x="637" y="209">Cypher</text>
+            <g class="n"><rect class="box" x="26" y="192" width="150" height="50" rx="10"/><text class="h mid" x="101" y="213">원본 정정</text><text class="s mid" x="101" y="231">요구 아이템 값 수정</text></g>
+            <g class="n"><rect class="box" x="226" y="192" width="150" height="50" rx="10"/><text class="h mid" x="301" y="213">원본 표</text><text class="c mid" x="301" y="231">quest_requirement</text></g>
+            <g class="n"><rect class="box" x="446" y="192" width="150" height="50" rx="10"/><text class="h mid" x="521" y="213">그래프 사본</text><text class="s mid" x="521" y="231">객체 438 · 관계 353</text></g>
+            <g class="n"><rect class="hold" x="226" y="254" width="260" height="26" rx="13"/><text class="hold-t mid" x="356" y="272">추가 쓰기 14회 · 연결 24개 교체</text></g>
+            <g class="n"><rect class="pale" x="680" y="10" width="170" height="280" rx="12"/>
+              <text class="h" x="694" y="38">판정 함수</text><text class="s" x="694" y="56">네 구성 공통</text>
+              <text class="k" x="694" y="88">1 재검증·증거 목록</text><text class="s" x="694" y="106">규칙이 참조한 관계로</text>
+              <text class="k" x="694" y="136">2 실행·획득 기록</text><text class="s" x="694" y="154">그래프에 복사하지 않음</text>
+              <text class="k" x="694" y="184">3 판정과 사유</text><text class="s" x="694" y="202">정상 28건 모두 일치</text>
+              <path class="rule" d="M694 220H836"/>
+              <text class="stop-t" x="694" y="244">판본을 확인하지 않으면</text><text class="s" x="694" y="262">정정 직후 5건 잘못 통과</text><text class="s" x="694" y="280">그래프·SQL 모두</text></g>
+          </svg>
+        </div>
+        <figcaption>네 구성 모두 같은 판정 함수를 썼고 정상 28건이 모두 맞았습니다. 차이는 원본을 고칠 때 원본 말고 더 써야 하는 곳입니다. 관계 사본을 둔 구성만 원본을 고칠 때마다 그래프를 동기화해야 했습니다. 판본 확인을 생략한 대조 결과는 아래 ‘이전 판본을 그대로 쓰면’에 있습니다.</figcaption>
+      </figure>
       <div class="scroll" role="region" aria-label="네 구성의 판정과 추가 반영 비교" tabindex="0">
         <table class="mapping" id="graph-paths">
           <thead><tr><th scope="col">구성</th><th scope="col">목록·사유·판정 일치</th><th scope="col">원본 외 추가 반영</th><th scope="col">교체한 연결</th><th scope="col">유지해야 하는 것</th></tr></thead>
@@ -442,6 +702,40 @@
         <div><dt>Ontology MCP</dt><dd>Fabric IQ Ontology(엔터티 27개, 속성 184개, 관계 40개, 규칙 10개)의 정의를 MCP로 읽어 같은 형식으로 제공했습니다.</dd></div>
       </dl>
       <p>공통 사전과 Ontology MCP 경로는 AI가 처음 받은 요청 내용이 같았습니다. 두 경로의 차이는 정의를 관리하고 전달하는 방식이지 AI가 받은 정보가 아닙니다.</p>
+      <figure class="diagram" id="fig-ai">
+        <div class="scroll" role="region" aria-label="AI 질의 시험 구성 그림" tabindex="0">
+          <svg class="dg" viewBox="0 0 860 310" role="img" aria-labelledby="fig-ai-t fig-ai-d">
+            <title id="fig-ai-t">AI 질의 시험의 구성</title>
+            <desc id="fig-ai-d">질문과 업무 정의를 AI 모델에 주면 AI가 SQL 조회를 요청하고, 시험 코드가 Lakehouse에서 SELECT만 실행해 결과를 돌려줍니다. 질문당 응답은 최대 8회입니다. 최종 답은 정답표와 비교해 채점하고, 답이 없거나 형식 오류나 시간 초과로 끝난 경우도 분모에 넣었습니다. 업무 정의는 스키마만, OneLake의 공통 사전 파일, Ontology MCP로 읽어 검증한 정의의 세 가지이며, 공통 사전과 MCP 경로는 같은 텍스트를 전달했습니다.</desc>
+            <defs><marker id="ar-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5f8a83"/></marker></defs>
+            <path class="ln" d="M230 63H262V108H298" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M230 133H298" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M230 203H262V156H298" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M420 54V88" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M540 104H638" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M640 124H542" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M540 156H590V199H638" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M745 222V252" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M420 170V204" marker-end="url(#ar-ai)"/>
+            <path class="ln" d="M540 229H600V277H638" marker-end="url(#ar-ai)"/>
+            <text class="s mid" x="589" y="98">조회 요청</text>
+            <text class="s mid" x="589" y="140">결과</text>
+            <text class="s" x="606" y="248">분모에 포함</text>
+            <g class="n"><rect class="box" x="10" y="40" width="220" height="46" rx="10"/><text class="h" x="24" y="60">스키마만</text><text class="s" x="24" y="78">테이블·열·키와 시간 기준</text></g>
+            <g class="n"><rect class="pale" x="10" y="110" width="220" height="46" rx="10"/><text class="h" x="24" y="130">공통 사전</text><text class="s" x="24" y="148">OneLake의 Markdown 파일</text></g>
+            <g class="n"><rect class="pale" x="10" y="180" width="220" height="46" rx="10"/><text class="h" x="24" y="200">Ontology MCP</text><text class="s" x="24" y="218">엔터티·규칙을 MCP로 읽고 검증</text></g>
+            <text class="s" x="10" y="250">공통 사전과 MCP 경로는</text>
+            <text class="s" x="10" y="267">AI에 같은 텍스트를 전달했습니다</text>
+            <g class="n"><rect class="box" x="300" y="6" width="240" height="48" rx="10"/><text class="h mid" x="420" y="26">질문</text><text class="s mid" x="420" y="44">초기 10 · 94문항 · 정책 변경 7문항</text></g>
+            <g class="n"><rect class="solid" x="300" y="90" width="240" height="80" rx="12"/><text class="h mid on" x="420" y="116">AI 모델</text><text class="s mid on" x="420" y="136">gpt-6.2-sol · 추론 강도 low</text><text class="s mid on" x="420" y="154">출력 2,048토큰 · 응답 최대 8회</text></g>
+            <g class="n"><rect class="box" x="640" y="90" width="210" height="46" rx="10"/><text class="h mid" x="745" y="110">Lakehouse SQL</text><text class="s mid" x="745" y="128">시험 코드가 SELECT만 실행</text></g>
+            <g class="n"><rect class="box" x="640" y="176" width="210" height="46" rx="10"/><text class="h mid" x="745" y="196">최종 답</text><text class="s mid" x="745" y="214">결론 · 목록 · 사유</text></g>
+            <g class="n"><rect class="pale" x="640" y="254" width="210" height="46" rx="10"/><text class="h mid" x="745" y="274">채점</text><text class="s mid" x="745" y="292">정답표와 비교</text></g>
+            <g class="n"><rect class="na" x="300" y="206" width="240" height="46" rx="10"/><text class="na-t mid" x="420" y="226">답이 없는 경우</text><text class="s mid" x="420" y="244">응답 한도 · 형식 오류 · 300초 초과</text></g>
+          </svg>
+        </div>
+        <figcaption>세 방식은 처음 주는 업무 정의만 다르고 질문, 모델, 조회 도구, 응답 한도는 같습니다. MCP 경로에서는 시험 코드가 Ontology MCP로 엔터티와 규칙을 읽어 공통 사전과 같은 내용인지 확인한 뒤 전달했고, AI가 대화 중에 MCP를 직접 호출하지는 않았습니다. 데이터를 조회하기 전에 답을 보류하면 먼저 조회하라고 다시 요청했습니다.</figcaption>
+      </figure>
       <h3 id="expanded">세 가지 시험 결과</h3>
       <div class="scroll" role="region" aria-label="세 방식의 AI 정답과 안전 지표" tabindex="0">
         <table class="ledger totals">
